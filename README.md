@@ -1,3 +1,4 @@
+<img width="2280" height="1248" alt="k-list-1 2 8-screenshots" src="https://github.com/user-attachments/assets/cf1c5db1-f181-4e90-9b77-85cc152c1b15" />
 # K-LIST® — an easy catalog
 
 A minimal, offline-first catalog for the series and movies you watch. It started as a personal tool for Korean dramas, but it works for any series and movie.
