@@ -11,10 +11,6 @@
 <script>try{document.documentElement.style.background=localStorage.getItem("bgc")||"#22222e"}catch(e){document.documentElement.style.background="#22222e"}document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500)</script>
 <style>
 html.boot body{visibility:hidden}
-#dMove{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-#dMove:empty{display:none}
-#dMove button{background:var(--panel);color:var(--fg);display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:10px 6px;font-size:15px;line-height:1.2;white-space:normal}
-#dMove button:last-child:nth-child(odd){grid-column:1/-1}
 .phd{display:flex;gap:14px;align-items:flex-start;padding:6px 0 4px}
 .pph{flex:none;width:38%;max-width:170px;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--mut)}
 .pph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -209,7 +205,8 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   .sp{flex:1}
   button{background:var(--panel);color:var(--fg);border:0;border-radius:8px;padding:9px 14px;font:inherit}
   button.p{background:var(--acc);color:var(--onacc)}
-  button.red,#stSave{background:var(--red)!important;color:#fff!important}
+  button.red{background:var(--red)!important;color:#fff!important}
+  #stSave,button.grn{background:#2ea043!important;color:#fff!important}
   header button:not(.ddb){padding:9px 11px}
   .dd2{gap:6px}
   .dd2 .ddb{flex:1 1 auto;min-width:0;font-size:12px}
@@ -224,6 +221,10 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   .menu button{display:flex;justify-content:space-between;gap:16px;width:100%;background:none;border-radius:0;padding:13px 14px;text-align:left}
   .menu button.cur{color:var(--acc);font-weight:700}
   .menu button span{color:var(--mut);font-weight:400}
+  .menu.srt{min-width:0;width:max-content}
+  .menu.srt button{justify-content:flex-start;padding:12px 16px}
+  .menu .mi{display:flex;align-items:center;gap:12px}
+  .menu .mi svg{width:18px;height:18px;flex:none}
   #grid,.res,.pg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
   #grid{padding:8px 12px 40px}
   .c{aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:var(--panel);position:relative}
@@ -483,7 +484,7 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   #mlist .stype{margin:4px 14px 8px}
   #mUpF button,#mFm button{font-size:13px;padding:7px 4px}
   #mSort[hidden]{display:none}
-  #mnet #nList{padding:0 14px 14px}
+  #mnet #nList{padding:0 0 14px}
   .sgi{flex:none;width:clamp(150px,40vw,210px);background:var(--panel);border-radius:14px;overflow:hidden;cursor:pointer}
   .sgi .t{margin:10px 12px 0;font-size:15px;font-weight:700;line-height:1.25;min-height:2.5em;-webkit-line-clamp:2;word-break:break-word}
   .sgi .y{margin:3px 12px 12px;font-size:13px}
@@ -609,8 +610,6 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   html[data-lm="m"] #hd .dd2,html[data-lm="m"] #hd #mrow,html[data-lm="m"] #hd #trow,html[data-lm="m"] #hd #bAdd,html[data-lm="m"] #hd #bSet,html[data-lm="m"] #hd #bArc{display:none!important}
   #lchips button{flex:none;white-space:nowrap;background:var(--panel);color:var(--sub)}
   #lchips button.on{background:var(--acc);color:var(--onacc);font-weight:700}
-  #mhTop{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--bg);z-index:6}
-  html:not([data-lfh="0"]) #mhTop{position:sticky;top:0}
   #mhAvB{background:none;padding:0;border-radius:50%}
   #mhAvB .pav{width:44px;height:44px;font-size:20px}
   #mhNm{font-size:22px}
@@ -643,7 +642,6 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
 
   /* ---- layout moderno v2 ---- */
   .lcw{display:none}
-  #lcnt{border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--mut);font-size:14px;white-space:nowrap}
   #mhBg{height:190px;margin:0}
   #mhBg::after{background:linear-gradient(transparent 45%,var(--bg))}
   #mhPf{display:flex;flex-direction:column;align-items:center;margin-top:-52px;position:relative;z-index:2;padding-bottom:6px}
@@ -655,9 +653,6 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   #mhMini .pav{width:30px;height:30px;font-size:14px}
   #mhMini b{font-size:17px}
   html[data-lm="m"] #mhRows{padding:0 12px;margin-top:34px}
-  .lyh{display:flex;align-items:center;margin:0 2px 12px;cursor:pointer}
-  .lyh b{font-size:17px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--tx)}
-  .lyh i{font-style:normal;font-size:26px;line-height:1;margin-left:8px;color:var(--tx);font-weight:400}
   .lysec{margin:0 0 22px}
   .lyrow{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;align-items:flex-start}
   .lyrow::-webkit-scrollbar{display:none}
@@ -713,13 +708,6 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   #mhHead{position:sticky;top:0;z-index:4;background:var(--bg);padding-bottom:10px}
   html[data-lfh="0"] #mhHead{position:relative}
   html[data-lm="m"] #mhRows{margin-top:22px}
-  .lyh{gap:0}
-  .lyh i{display:flex;align-items:center;margin-left:6px;color:var(--acc)}
-  .lyh i svg{width:20px;height:20px}
-  .lyh .sp2{flex:1}
-  .lyh .ar{display:flex;gap:8px}
-  .lyh .ar button{width:34px;height:34px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--panel);color:var(--acc)}
-  .lyh .ar svg{width:18px;height:18px}
   #bn{left:50%;right:auto;transform:translateX(-50%);width:min(250px,68vw);padding:0;border-radius:20px;gap:0}
   #bn button{padding:8px 4px}
   #bn svg{width:22px;height:22px}
@@ -742,7 +730,6 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   #lcat{gap:8px;order:1;border:0;padding:0;height:auto}
   #lcat button{display:flex;align-items:center;gap:7px;padding:0 12px;height:40px;font-size:15px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--sub)}
   #lcat button.on{color:var(--acc);border-color:var(--acc);font-weight:700}
-  #lcat svg{width:18px;height:18px}
   #lchips button.on{color:var(--acc);border-color:var(--acc)}
   #mhRows .xh b{display:flex;align-items:center}
   .lyb2{display:inline-block;vertical-align:middle;margin-right:9px}
@@ -808,7 +795,7 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   #arH1{position:absolute;left:16px;bottom:12px;margin:0;font-size:30px;z-index:1;display:none}
   #arHero.nh #arH1{display:block}
   #arClose{position:absolute;left:8px;top:calc(8px + env(safe-area-inset-top));z-index:5;background:rgba(0,0,0,.5);color:#fff;width:40px;min-width:0;height:40px;border:0;border-radius:50%;padding:0}
-  #arBar{position:sticky;top:0;z-index:6;background:transparent;display:flex;align-items:center;gap:10px;padding:8px 12px;margin:-14px -12px 0;pointer-events:none}
+  #arBar{position:sticky;top:0;z-index:6;background:transparent;display:flex;align-items:center;gap:10px;padding:8px 12px;margin:0 -12px 0;pointer-events:none}
   #arBar>*{pointer-events:auto}
   #arBar.stk{background:var(--bg)}
   #arScroll{position:relative}
@@ -819,15 +806,31 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   #arTabs button i{font-style:normal;font-size:11px}
   #arMenu .gl{display:inline-block;width:18px;text-align:center;font-size:17px;font-weight:700}
   .hs{overflow:hidden}
-  .amos{position:absolute;left:-20%;top:-20%;width:140%;display:flex;flex-wrap:wrap;transform:rotate(-8deg);transform-origin:center;background:var(--bg)}
-  .amp{flex:0 0 20%;aspect-ratio:2/3;box-sizing:border-box;border:1px solid var(--bg);overflow:hidden}
-  .hs .amos img{width:100%;height:100%;object-fit:cover;display:block;opacity:.36}
-  .ahin{position:absolute;left:0;right:0;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2;pointer-events:none;text-shadow:0 2px 12px #000c}
-  .hs .ahin img{width:60px;height:90px;border-radius:8px;border:2px solid rgba(255,255,255,.7);object-fit:cover;background:var(--p2);box-shadow:0 6px 18px #000a}
-  .ahin .ph{width:60px;height:90px;border-radius:8px;border:2px solid rgba(255,255,255,.7);background:var(--p2);display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;box-shadow:0 6px 18px #000a}
-  .ahin b{padding:0 22px;font-size:22px;line-height:1.2;text-align:center;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #arHero::after{background:linear-gradient(transparent 52%,rgba(8,9,14,.55) 70%,rgba(8,9,14,.9) 100%)}
+  .hs .pmr{position:absolute;inset:0;margin:0}
+  #arHeroBox .hdots{bottom:11px}
+  .mrl{flex:1;min-height:0;display:flex}
+  .mrv{flex:1;min-width:0;overflow:hidden;height:100%}
+  .mrw{display:flex;width:max-content;height:100%}
+  .mrw.st{width:auto}
+  .mrw.go{animation:mrL var(--d,40s) linear infinite;will-change:transform}
+  .mrw.go.rev{animation-name:mrR}
+  #arHeroBox.off .mrw,.hs.off .mrw{animation-play-state:paused}
+  @keyframes mrL{to{transform:translate3d(-50%,0,0)}}
+  @keyframes mrR{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+  .pmr{display:flex;flex-direction:column;gap:4px;overflow:hidden}
+  .mrl>.ahp{margin:0 0 0 4px!important}
+  .mpo,.pmr .ahp{flex:none;height:100%;aspect-ratio:2/3;margin-right:4px;border-radius:4px;overflow:hidden;background:var(--panel);cursor:pointer}
+  .mpo img,.ahp img{width:100%;height:100%;object-fit:cover;display:block}
+  .mpo img{opacity:0;transition:opacity .35s}
+  .mpo img.ld{opacity:1}
+  .pmr .ahp{border:2px solid rgba(255,255,255,.7);box-sizing:border-box;box-shadow:0 0 14px #000a;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;background:var(--p2)}
+  @media(prefers-reduced-motion:reduce){.mrw{animation:none!important}}
+  .ahin{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;z-index:2;pointer-events:none}
+  .ahin b{pointer-events:auto;cursor:pointer;padding:0 22px;font-size:22px;line-height:1.2;text-align:center;color:#fff;text-shadow:0 2px 12px #000c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   #arMenu{position:absolute;z-index:40;min-width:0;width:max-content;max-width:calc(100% - 16px)}
   #arMenu button{gap:12px;padding:12px 14px}
+  #arMenu button.rmv{color:#ff6b6b;background:none}
   .arw.open .ah{align-items:flex-start}
   .arw.open .arn{margin-top:-2px;padding-right:0;line-height:1.2}
   .apl{display:flex;gap:5px;margin-top:14px}
@@ -843,6 +846,8 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   .arl .li .c img{width:100%;height:100%;object-fit:cover;display:block}
   .arl .li .tx{min-width:0;flex:1}
   .arl .li .t{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+  .arl .li .c .ck{top:2px;right:2px;width:13px;height:13px;line-height:13px;font-size:8px}
+  .arl .li .c .ck svg{width:13px;height:13px}
   .arl .li .y{color:var(--mut);font-size:12px;margin-top:2px}
   .apl button.on,.apc .apt button.on{color:var(--acc);border-color:var(--acc);font-weight:700}
   .apc{display:flex;gap:5px;margin-top:6px;align-items:center}
@@ -1021,6 +1026,7 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   <div class="bar">
     <button id="aClose">←</button>
     <strong id="aTitle" style="flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis"></strong>
+    <button id="aArch" class="hm" aria-label="Actors" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3.2"/><path d="M2.8 19.5c.6-3.4 2.9-5.2 5.7-5.2"/><path d="M14 8h7M14 12.5h7M14 17h5"/></svg></button>
     <button id="aView" class="hm" aria-label="View"></button>
     <button id="aHome" class="hm" aria-label="Home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button>
   </div>
@@ -1322,6 +1328,51 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
 <div id="zoom"><div id="zBar"><button id="zUse" hidden data-i18n="z_use"></button><button id="zSet" hidden></button><button id="zDl" hidden></button></div><img id="zImg" alt=""><div id="zPick" hidden><div class="zpc"><h5 data-i18n="z_pick"></h5><div id="zPl"></div></div></div></div>
 
 <script id="appjs" type="text/plain">
+/* ============================================================
+   K-LIST - INDICE DELLE SEZIONI DEL CODICE
+   (solo commenti: nessun cambio di comportamento)
+   01. BASE
+   02. LINGUE E TESTI
+   03. TEMI
+   04. TRADUZIONE TRAME
+   05. SCHERMATE E TASTO INDIETRO
+   06. UTILITA: IMMAGINI, DATE, AVANZAMENTO
+   07. LISTE (pagina principale)
+   08. VOTI IMDB (MDBList)
+   09. TMDB: RICHIESTE, RICERCA, AGGIUNTA
+   10. SCHEDA DEL TITOLO
+   11. ORDINAMENTI A SCHEDE E NETWORK/STUDIO
+   12. MYDRAMALIST
+   13. RECENSIONI MYDRAMALIST
+   14. SCHEDA: CREW, PIATTAFORME, CAST, TRAILER, METADATI
+   15. SUGGERITI
+   16. PAGINA ATTORE (FILMOGRAFIA)
+   17. ARCHIVIO ATTORI
+   18. EPISODI
+   19. EVENTI E UTILITA DI INTERFACCIA
+   20. STAGIONI (SPUNTE)
+   21. MODIFICA VOCE E SCELTA LISTA
+   22. FILTRI DELLA RICERCA
+   23. CAMPO NOTE
+   24. LISTE MDBLIST
+   25. PROSSIME USCITE
+   26. LISTE TMDB
+   27. EXPLORE
+   28. IMPOSTAZIONI: SALVATAGGIO
+   29. STATISTICHE
+   30. SOTTOTITOLI
+   31. IMPOSTAZIONI: SCHERMATE
+   32. PROFILI
+   33. AGGIORNAMENTI DELL APP
+   34. AGGIORNAMENTO AUTOMATICO DEI DATI
+   35. LAYOUT MODERNO
+   36. HERO (CAROSELLI)
+   37. IMPOSTAZIONI: LAYOUT
+   ============================================================ */
+/* ============================================================
+   01. BASE
+   Costanti, dati (db = serie/film, cfg = impostazioni), migrazioni
+   ============================================================ */
 const $=s=>document.querySelector(s);
 const IMG='https://image.tmdb.org/t/p/';
 const CAT={tv:'',movie:''};
@@ -1347,7 +1398,10 @@ function migCfg(c){
   return c;
 }
 migCfg(cfg);
-/* ---------- lingue dell'interfaccia (italiano / inglese) ---------- */
+/* ============================================================
+   02. LINGUE E TESTI
+   Dizionari delle 12 lingue, t(), applyI18n
+   ============================================================ */
 const I18N={
 it:{ly_t:'Layout',ly_s:'Classico o moderno',ly_cl:'Classico',ly_mo:'Moderno',ly_sz:'Dimensione locandine in home',ly_sz_s:'Piccola',ly_sz_m:'Media',ly_sz_l:'Grande',ly_fix:'Intestazione fissa',ly_fh:'Intestazione fissa (home)',ly_fp:'Intestazione fissa (pagine Serie e Film)',ly_mdbl:'Liste MDBList in home',ly_bg:'Sfondi',ly_bgh:'Home',ly_up:'Carica da file',ly_rm:'Rimuovi',ly_bgs:'Sfondo impostato',ly_bgnone:'Nessuno sfondo',ly_bgn:'Puoi usare anche i landscape di TMDB: in fondo alla scheda di un titolo, in «{0}» scegli «{1}», poi Home, Serie o Film.',ly_for:'Imposta come sfondo per…',ly_f_plot:'Scheda trama',ly_f_home:'Home',ly_f_tv:'Pagina Serie',ly_f_mv:'Pagina Film',ly_done:'Sfondo impostato',ly_empty:'Niente da mostrare qui.',ly_cnt:'{0} titoli',ly_ls:'Liste',ly_n:'Titoli per riga',ly_ord:'Ordine',ly_o_r:'Casuale',ly_o_az:'A–Z',ly_o_za:'Z–A',ly_o_new:'Più recenti',ly_o_old:'Meno recenti',ly_o_vote:'Voto',ly_o_x:'Come nella lista',ly_home:'Home',ly_search:'Cerca',ly_set:'Impostazioni',ly_mdbrow:'Mostra la riga MDBList',ly_lists:'Liste mostrate',ly_mod:'Impostazioni del layout moderno',sb_cnt:'{0} sottotitoli. Tocca per scaricare.',sb_sec:'Scarica sottotitoli',ct_sub:'SubSource',cs_sub:'Chiave API per scaricare i sottotitoli da SubSource',lbl_sub:'Chiave API SubSource',ct_wz:'Wyzie Subs',cs_wz:'Chiave API per scaricare e tradurre i sottotitoli con Wyzie',lbl_wz:'Chiave API Wyzie',sb_lang:'Lingua',sb_season:'Stagione',sb_ep:'Episodio',sb_go:'Cerca',sb_nokey:'Inserisci la chiave {0} in ⚙ › Integrazioni',sb_search:'Cerco…',sb_none:'Nessun sottotitolo in questa lingua.',sb_nf:'Titolo non trovato su {0}.',sb_blocked:'Richiesta non riuscita: il browser non può contattare {0} (rete assente o blocco del servizio).',sb_bad:'Chiave non valida.',sb_lim:'Limite di richieste raggiunto, riprova più tardi.',sb_err:'Errore {0}',sb_dl:'Scarico…',sb_ok:'Scaricato: {0}',sb_hi:'Non udenti',sb_ai:'Tradotto in automatico',sb_tr:'Traduci dall’inglese',sb_trn:'Traduzione in corso… può richiedere un minuto.',sb_dn:'{0} scaricamenti',sb_pick:'Tocca un sottotitolo per scaricarlo.',sb_all:'Tutte le stagioni',sb_sN:'Stagione {0}',ts_l:'Ultime serie',ts_p:'Serie popolari',ts_v:'Serie più votate',tm_l:'Ultimi film',tm_p:'Film popolari',tm_v:'Film più votati',ct_tl:'Liste TMDB',cs_tl:'Aggiunge una riga con Prossime uscite, Explore e sei liste TMDB (ultime, popolari, più votate). I voti sono sempre TMDB',mdb_daily:'Limite giornaliero MDBList raggiunto. Riprova dopo le {0}.',mr_none:'Nessun altro voto disponibile',upc:'Prossime uscite',up_tv:'Dal {0}',up_mv:'Esce il {0}',up_all:'Tutti',up_ko:'Solo coreani',ct_up:'Prossime uscite',cs_up:'Aggiunge il pulsante nella riga sotto l’intestazione',t_fin:'Finale previsto {0}',so_vote:'Voto',rev_btn:'Recensioni di MyDramaList',rev_title:'Recensioni',rev_more:'Mostra altre',rev_read:'Leggi tutto',rev_less:'Riduci',rev_spo:'Contiene spoiler · Mostra',rev_hlp:'{0} utili',rev_eps:'{0}/{1} episodi',rev_st:'Storia',rev_ac:'Recitazione',rev_mu:'Musica',rev_rw:'Da rivedere',rev_none:'Nessuna recensione',more_rt:'Altri voti',nw_tv:'Network',nw_st:'Studio',up_cty:'Stesso paese',mdup_sw:'Usa MyDramaList anche per le prossime uscite',mdup_nosyn:'Nessuna trama disponibile.',sg_time:'Completati nel tempo',sg_time_s:'Quando hai finito i titoli',sg_gen:'Generi più guardati',sg_gen_s:'I generi che guardi di più',sg_vot:'I tuoi voti',sg_vot_s:'Media, fasce e i tuoi migliori',sg_todo:'Da vedere: quanto ci vuole',sg_todo_s:'Il tempo per smaltire la lista',sg_year:'Anno di uscita',sg_year_s:'Titoli per anno e per decennio',sg_net:'Network e studi',sg_net_s:'Quelli che guardi di più',sg_lst:'Le tue liste',sg_lst_s:'Quanti titoli in ogni lista',sg_cmp:'Il tuo voto e gli altri',sg_cmp_s:'Dove sei più generoso o severo',sg_rec:'Record',sg_rec_s:'Il più lungo, il più breve e altro',sg_none:'Ancora nessun dato',sg_months:'Mesi',sg_years:'Anni',sg_decades:'Decenni',sg_avg:'Media',sg_rated:'{0} titoli votati',sg_best:'I tuoi 5 migliori',sg_total:'Tempo totale',sg_eps:'Episodi',sg_titles:'Titoli',sg_perday:'Quanto guardi al giorno',sg_need:'A {0} al giorno ti servono circa {1}.',sg_miss:'{0} titoli senza durata non sono contati. Premi «{1}».',sg_miss2:'{0} titoli senza questi dati.',sg_you:'Tu',sg_oth:'Gli altri',sg_same:'I tuoi voti sono in linea con gli altri.',sg_more:'In media dai {0} punti in più degli altri.',sg_less:'In media dai {0} punti in meno degli altri.',sg_c_hi:'Dove dai più degli altri',sg_c_lo:'Dove dai meno degli altri',sg_r_long:'Il più lungo',sg_r_short:'Il più breve',sg_r_seas:'Più stagioni',sg_r_old:'Il più vecchio',sg_r_new:'Il più recente',sg_r_top:'Più votato dagli altri',sg_r_low:'Meno votato dagli altri',so_pop:'Popolari',so_rec:'Recenti',so_top:'Più votati',nw_none:'Nessun risultato',t_bud:'Budget',t_box:'Incasso',collection:'Collezione',cast_all:'Tutto il cast',ct_bd:'Badge della fonte del voto',cs_bd:'Mostra MDL, IMDb o TMDB accanto al voto in lista.',mdg_t:'Guida: usa la tua istanza',mdg_why:'K•List usa un servizio non ufficiale (Kuryana) per leggere MyDramaList. Per ora è incluso quello predefinito, quindi funziona subito. Puoi creare gratis una tua istanza e incollarne l’indirizzo qui sotto: così eviti i limiti condivisi. Se il servizio predefinito venisse bloccato o limitato da MyDramaList, potrebbe essere rimosso: in quel caso, senza un indirizzo tuo, l’app userebbe automaticamente TMDB.',mdg_1:'Serve un account GitHub (gratuito): creane uno su github.com.',mdg_2:'Vai su github.com/tbdsux/kuryana e tocca Fork › Create fork (se hai già un repository chiamato kuryana, scegli un altro nome). Così potrai aggiornarlo in futuro.',mdg_3:'Vai su vercel.com e accedi con il tuo account GitHub.',mdg_4:'Tocca Add New › Project.',mdg_5:'Scegli il tuo fork dall’elenco dei repository (non incollare l’indirizzo).',mdg_6:'Tocca Deploy (lascia tutto com’è) e aspetta circa 30 secondi.',mdg_7:'Copia il tuo indirizzo, per esempio https://kuryana-xxx.vercel.app (senza / finale). Tocca Visit per vederlo.',mdg_8:'Torna qui: Impostazioni › MyDramaList (unofficial) › attiva l’interruttore › incolla l’indirizzo in «Indirizzo della tua istanza» › «Prova la connessione» › «Salva».',mdg_9:'Per tenerlo aggiornato: su GitHub apri il tuo fork › Sync fork › Update branch. Vercel ricostruisce da solo con l’ultima versione.',ct_shd:'Data di aggiunta',cs_shd:'Mostra la data di aggiunta nella lista. I dati restano salvati.',ct_shm:'Voto personale',cs_shm:'Mostra il tuo voto nella lista e nella scheda. I dati restano salvati.',vp_votes:'{0} voti',vp_na:'IMDb non disponibile',z_use:'Usa come immagine profilo',z_pick:'Scegli il profilo',z_done:'Immagine impostata per {0}',z_link:'Immagine non copiabile: salvato il link (non incluso nel backup)',pf_sub:'Cambia profilo, Nome e immagine, Max 4 profili',ct_vs:'Voto',cs_vs:'Fonte del voto mostrato e di «Altri voti» nella scheda trama. IMDb richiede la chiave MDBList (Integrazioni). Se MyDramaList è attivo, il suo voto ha la precedenza. Dove manca, si usa TMDB con un puntino grigio.',im_need:'Per il voto IMDb serve la chiave MDBList (Integrazioni)',im_badkey:'Chiave MDBList non valida',pf_t:'Profili',pf_n:'Profilo {0}',pf_new:'+ Nuovo profilo',pf_ask:'Chiedi il profilo all’avvio',pf_ask_s:'Spento: riapre l’ultimo usato',pf_edit:'Modifica profilo',pf_name:'Nome',pf_color:'Colore',pf_photo:'Foto',pf_gal:'Dalla galleria',pf_link:'Da un link',pf_link_ph:'Link dell’immagine',pf_rm:'Rimuovi foto',pf_del:'Elimina profilo',pf_del_q:'Eliminare il profilo “{0}” e tutte le sue liste?',pf_cur:'In uso',pf_max:'Massimo 4 profili',pf_who:'Chi usa la app?',pf_imp_q:'Ripristinare tutti i profili del backup? I profili attuali verranno sostituiti.',pf_bad_img:'Immagine non valida',bg_opts:'Personalizzazione landscape',bg_more:'Altri di TMDB',mdl_src:'Dati da MyDramaList',mdl_chg:'Cambia',mdl_only:'Solo TMDB',mdl_use:'Usa solo TMDB per questo titolo',mdl_apply:'Applica',mdl_srch:'Cerca…',mdl_srch_b:'Cerca',flt_t:'Filtri',flt_g:'Genere',flt_gall:'Tutti i generi',flt_from:'Da anno',flt_to:'A anno',flt_any:'Qualsiasi',flt_ap:'Applica',flt_rs:'Azzera',fo_pd:'Più popolari',fo_pa:'Meno popolari',fo_vd:'Voto più alto',fo_va:'Voto più basso',ed_note:'Note',mdl_nf:'Titolo non trovato su TMDB',mdl_nat:'Nazionalità',mdl_aka:'Noto anche come',ct_mdl:'MyDramaList (unofficial)',cs_mdl:'Voto, classificazione, crew e cast dei titoli coreani',mdl_warn:'Servizio non ufficiale: alcuni titoli possono dare risultati diversi o mancare. Se non risponde, la app usa TMDB.',mdl_sw:'Usa MyDramaList per i titoli coreani',mdl_url:'Indirizzo della tua istanza',mdl_need:'Incolla prima l’indirizzo della tua istanza (vedi la guida)',mdl_test:'Prova la connessione',mdl_ok:'Il servizio risponde',mdl_fail:'Il servizio non risponde: resta TMDB',mdl_on:'Cerco su MyDramaList…',ct_xrow:'Riga Esplora e liste MDBList',cs_xrow:'Mostra o nascondi la riga sotto l’intestazione',av_none:'Nessuna piattaforma per questo tipo di offerta',av_f:'Abbonamento',av_rb:'Noleggio / Acquisto',av_a:'Gratis',av_r:'Noleggio',av_b:'Acquisto',av_note:'Gratis con pubblicità o ad accesso libero',ct_mv:'Stile del voto personale',cs_mv:'Scegli come appare il tuo voto',mv_f:'Colorato',mv_g:'Scuro',mv_w:'Bianco',t_ep:'Durata episodio',t_cr:'Classificazione',nd_:'N/D',ep_1:'1 episodio',s_md:'Mio voto ↓',s_ma:'Mio voto ↑',sf_md:'Mio voto · più alti prima',sf_ma:'Mio voto · più bassi prima',my_vote:'Voto personale',ct_dfmt:'Formato data di aggiunta',cs_dfmt:'Nella vista lista dei completati',df_dmy:'gg/mm/aaaa',df_my:'mm/aaaa',date_q:'Data di aggiunta',fs_r:'Più recenti',fs_o:'Meno recenti',fs_p:'Popolari',fs_v:'Più votati',fs_q:'Ordina per',add_date:'Aggiungi data',st_wsub:'Conta solo gli episodi visti',k_serie:'Serie',k_film:'Film',edt_state:'Stato',edt_save:'Salva modifiche',edt_pick:'Scegli una lista',edt_del:'Rimuovi',edt_del_q:'Rimuovere “{0}” dalle tue liste?',edt_eps:'Episodi',seas_q_btn:'Scegli stagioni',ct_hdr:'Intestazione fissa',cs_hdr:'In verticale resta bloccata in alto mentre scorri',st_sub:'Tempo guardato, Serie e film, Guardando, Abbandonate',sub_lang:'Lingua app, Lingua trama ed episodi, Suggeriti, Paese',sec_look:'Temi & Aspetto',sub_look:'Temi, Data di aggiunta, Voto TMDB / IMDb, Voto personale, Intestazione fissa, Locandine per riga, Liste TMDB / MDB',sub_integ:'Chiave TMDB, Chiave MDBList (anche per il voto IMDb), MyDramaList, Pictorium, SubSource, Wyzie',sub_data:'Esporta e importa tutti i profili, Cancella lista, Cancella tutto',ct_ui:'Lingua app',cs_ui:'Lingua dell’interfaccia',ct_tr:'Lingua trama ed episodi',cs_tr:'Lingua del tasto Traduci',ct_sg:'Suggeriti',cs_sg:'Titoli suggeriti nella scheda',ct_rg:'Paese',cs_rg:'Per «Disponibile su»',ct_cols:'Locandine per riga',cs_cols:'Vista orizzontale',ct_tmdb:'Chiave TMDB',cs_tmdb:'Necessaria per il funzionamento',ct_mdb:'Chiave MDBList',cs_mdb:'Opzionale per liste personalizzate',cs_pic:'Personalizzazione poster, link Nuvio',pic_sw:'Usa Pictorium per tutte le locandine',pic_on_q:'Tutte le locandine diventeranno Pictorium, comprese quelle cambiate a mano. Continuare?',pic_off_q:'Tutte le locandine torneranno quelle di TMDB, comprese quelle cambiate a mano. Continuare?',pic_need:'Inserisci prima il link Pictorium',ct_exp:'Esporta i miei dati',cs_exp:'Scarica un backup JSON dei tuoi dati',ct_imp:'Importa dati',cs_imp:'Ripristina da un file JSON esportato in precedenza',ct_clr:'Cancella lista',cs_clr:'Rimuovi tutte le serie e i film in lista',ct_all:'Cancella tutto',cs_all:'Elimina tutto, comprese le chiavi',clr_q:'Rimuovere tutte le serie e i film dalle liste?',all_q:'Eliminare tutto, comprese impostazioni e chiavi? Non si può annullare.',clr_ok:'Liste svuotate',about:'About',app_ver:'Versione app',upd_sub:'Controlla le release su GitHub per nuove versioni',gh_repo:'Vedi repository GitHub',p_died:'Data di morte',p_agedeath:'Età alla morte',ct_pic:'Pictorium',th_green:'Verde',p_years:'anni',gallery:'Galleria immagini',c_person:'Persone',q_pe:'Cerca persone su TMDB…',p_born:'Data di nascita',p_age:'Età',p_place:'Luogo di nascita',r_actor:'Attore',l_indeciso:'Indeciso',seasons_n:'{0} stagioni',seasons_1:'1 stagione',seas_q:'Quali stagioni hai finito?',seas_none:'Nessuna',seas_upto:'Fino alla stagione {0}',seas_all:'Tutte le stagioni',avail:'Disponibile su',crew:'Crew',cast:'Cast',search_in:'Cerca',t_first:'Prima messa in onda',t_last:'Ultima messa in onda',t_rel:'Uscita',t_stat:'Stato',t_cty:'Paese',t_run:'Durata',r_creator:'Creatore',r_director:'Regista',r_writer:'Sceneggiatore',ep_airs:'In onda il {0}',lbl_region:'Paese (per «Disponibile su»)',region_auto:'Automatico (dal telefono)',bk_keys:'Includi chiavi API',add:'+ Aggiungi',search:'Cerca',q_tv:'Cerca serie TV su TMDB…',q_mv:'Cerca film su TMDB…',q_def:'Cerca su TMDB…',
  episodes_link:'Episodi ›',trailer_link:'Trailer ›',add_to:'Aggiungi a…',suggested:'Suggeriti',move:'Sposta',poster_opts:'Personalizzazione poster',
@@ -1432,7 +1486,7 @@ function t(k,...a){
   return s;
 }
 
-const APP_VERSION='1.2.8';
+const APP_VERSION='1.2.9';
 const REPO='eichicionizuka82/K-List-EasyCatalog-';
 const tl=(...a)=>t(...a);
 function refreshNames(){
@@ -1441,7 +1495,10 @@ function refreshNames(){
   Object.keys(LISTS.movie).forEach(k=>LISTS.movie[k]=t('l_'+k));
   SORTS.forEach(x=>{x[1]=t('s_'+x[0]);x[2]=t('sf_'+x[0])});
 }
-/* ---------- temi ---------- */
+/* ============================================================
+   03. TEMI
+   Colori, temi, accento
+   ============================================================ */
 const THEMES={
  def:{bg:'#22222e',panel:'#2b2a3a',p2:'#353449',fg:'#ffffff',mut:'#9a9bab',sub:'#c4c5cf',line:'#3a394d',acc:'#1b92e4',top:'#1b92e4'},
  dark:{bg:'#0b0b0f',panel:'#17171f',p2:'#23232e',fg:'#f2f2f5',mut:'#8b8b99',sub:'#c9c9d3',line:'#2a2a36',acc:'#1b92e4',top:'#1b92e4'},
@@ -1531,7 +1588,20 @@ const saveView=()=>{LS.setItem('cat',cat);LS.setItem('views',JSON.stringify(view
 const loading=new Set();
 const dstack=[];          /* storia delle schede aperte una sopra l'altra */
 const inDb=s=>db.includes(s);
-const findDb=(t,id)=>db.find(s=>ty(s)===t&&s.id===id);
+/* indice di db (chiave tipo+id): si ricostruisce solo se db cambia (nuovo array, lunghezza o primo elemento) */
+let _fdA=null,_fdN=-1,_fd0=null,_fdM=null,_fdP=null,_fdDup=false;
+function dbIdx(){
+  if(_fdA!==db||_fdN!==db.length||_fd0!==db[0]){
+    _fdA=db;_fdN=db.length;_fd0=db[0];_fdM=new Map();_fdP=new Map();_fdDup=false;
+    for(let i=db.length-1;i>=0;i--){const s=db[i],k=ty(s)+s.id;if(_fdM.has(k))_fdDup=true;_fdM.set(k,s);_fdP.set(s,i)}
+  }
+}
+const findDb=(t,id)=>{
+  dbIdx();
+  const x=_fdM.get(t+id);
+  if(x&&x.id===id&&ty(x)===t)return x;
+  return db.find(s=>ty(s)===t&&s.id===id);
+};
 const SVG_NO='<svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="#e5484d"/><path d="M5 13L13 5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
 const SVG_BM='<svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#f5c542"/><path d="M6.3 4.6h5.4v8.8L9 11.2l-2.7 2.2z" fill="#3a2a00"/></svg>';
 const SVG_PL='<svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#f08a24"/><path d="M7 5.2L13 9l-6 3.8z" fill="#3a2000"/></svg>';
@@ -1546,11 +1616,13 @@ function stBadge(t,id){
   if(x.list==='abbandonate'){k.className='ck no';k.innerHTML=SVG_NO;return k}
   k.className='ck bm';k.innerHTML=MARK[x.list]||SVG_BM;return k;
 }
-const isDone=(t,id)=>{const x=findDb(t,id);return !!x&&x.list===DEF[t]};   /* la spunta verde: solo se e' nei completati */
 const astack=[];          /* storia delle filmografie aperte una sopra l'altra */
 let homing=false,toSrch=false;
 
-/* ---------- traduzione (solo testi inglesi -> italiano) ---------- */
+/* ============================================================
+   04. TRADUZIONE TRAME
+   Traduzione dei testi inglesi nella lingua scelta
+   ============================================================ */
 let trc=jget('trc',{});
 const trOn=new Set();
 const saveTrc=()=>{try{LS.setItem('trc',JSON.stringify(trc))}catch(e){}};
@@ -1589,7 +1661,10 @@ async function translate(text,lg){
   throw new Error(t('tr_fail'));
 }
 
-/* ---------- tasto/gesto indietro: chiude solo l'ultima schermata aperta ---------- */
+/* ============================================================
+   05. SCHERMATE E TASTO INDIETRO
+   Pila delle schermate (LAY, openLayer/closeLayer), finestre dlg/toast, history
+   ============================================================ */
 const stack=[];
 let dlgRes=null;
 function dlg(o){
@@ -1599,7 +1674,7 @@ function dlg(o){
     if(o.input)inp.value=o.value||'';
     $('#dlgNo').textContent=o.no||t('cancel');
     $('#dlgYes').textContent=o.yes||t('ok');
-    $('#dlgYes').className=(o.danger?'red':'p');
+    $('#dlgYes').className=(o.danger?'red':o.ok?'grn':'p');
     const ch=$('#dlgCh');ch.innerHTML='';ch.hidden=!o.choices;
     if(o.choices)o.choices.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;if(i===o.sel)b.className='p';b.onclick=()=>{dlgRes.val=i;closeLayer('dlg')};ch.appendChild(b)});
     if(o.custom){ch.hidden=false;ch.appendChild(o.custom)}
@@ -1651,6 +1726,7 @@ function closeLayer(n){
   zfix();
 }
 window.addEventListener('popstate',()=>{
+  armClose();
   const n=stack.pop();
   if(!n)return;
   if(n==='pick')pending=null;
@@ -1659,7 +1735,7 @@ window.addEventListener('popstate',()=>{
   if(n==='trailer')$('#tBox').innerHTML='';
   if(n==='dlg'&&dlgRes){const r=dlgRes;dlgRes=null;setTimeout(()=>r.res(r.val),0)}
   if(n==='sec')showSecHome();
-  if(n==='sec'&&settingsDirty())setTimeout(()=>dlg({msg:t('save_q'),yes:t('save'),no:t('discard'),danger:true}).then(y=>{if(y)saveSettings();else revertLang()}),0);
+  if(n==='sec'&&settingsDirty())setTimeout(()=>dlg({msg:t('save_q'),yes:t('save'),no:t('discard'),ok:true}).then(y=>{if(y)saveSettings();else revertLang()}),0);
   if(n==='actor'){
     astack.pop();
     if(astack.length){
@@ -1695,6 +1771,10 @@ const poster=(s,w='w342')=>{
   return s.path?IMG+w+s.path:'';
 };
 let pc=jget('pc',{});
+/* ============================================================
+   06. UTILITA: IMMAGINI, DATE, AVANZAMENTO
+   Percorsi immagini TMDB, durata, date, avanzamento
+   ============================================================ */
 async function tmdbPath(t,id){
   const k=t+id;
   if(pc[k]!==undefined)return pc[k];
@@ -1741,7 +1821,6 @@ const myOf=s=>(s&&typeof s.my==='number'&&s.my>=0&&s.my<=10)?s.my:null;
 const mdVote=s=>{const m=s&&mdlFor(s);return m&&m.rt>0?m.rt:0};
 const voteOf=s=>{const mv=mdVote(s);if(mv)return mv;if(imdbOn()){const v=imVal(ty(s),s.id);if(v>0)return v}return (s.vc>0&&s.va>0)?s.va:0};
 const srcCls=(s,T,id)=>{if(s&&mdVote(s))return 'mdlv';if(imdbOn()){const v=imVal(T,id);if(v===undefined)return '';return v>0?'imv':'tmv'}return 'tmv'};
-const voteDot=s=>!mdVote(s)&&imdbOn()&&imVal(ty(s),s.id)===0;
 const dateSort=(arr,desc)=>arr.map((s,i)=>[s,i]).sort((a,b)=>{const x=a[0].da||'',y=b[0].da||'';if(x!==y)return desc?(x<y?1:-1):(x<y?-1:1);return desc?a[1]-b[1]:b[1]-a[1]}).map(p=>p[0]);
 const luSort=(arr,desc)=>{const b=dateSort(arr,true).map((s,i)=>[s,i]).sort((x,y)=>((y[0].lu||0)-(x[0].lu||0))||x[1]-y[1]).map(p=>p[0]);return desc?b:b.reverse()};
 function listChanged(s){s.da=todayISO();s.lu=Date.now();const i=db.indexOf(s);if(i>0){db.splice(i,1);db.unshift(s)}}
@@ -1796,7 +1875,10 @@ async function pickDate(s){
 }
 const cmpName=(a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'});
 
-/* ---------- lista ---------- */
+/* ============================================================
+   07. LISTE (pagina principale)
+   Griglia, righe, avanzamento, ordinamenti, menu della riga
+   ============================================================ */
 function render(){
   {const k=cat+':'+views[cat];if(k!==sortKey){sortKey=k;sort=sortOf(k)}}
   const inList=db.filter(s=>ty(s)===cat&&s.list===views[cat]);
@@ -1928,9 +2010,11 @@ function setProg(s,p){
     dlg({msg:tl('fin_q'),yes:tl('fin_ok')}).then(y=>{if(y){s.list='viste';listChanged(s);save();render();if(cur===s)renderDetail()}});
   }
 }
-const SV_PLUS='+';
 const SV_PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
-/* ---------- voto IMDb (da MDBList) ---------- */
+/* ============================================================
+   08. VOTI IMDB (MDBList)
+   Voti IMDb via MDBList, limiti, code di richieste
+   ============================================================ */
 let vim=jget('vim',{});
 const imdbOn=()=>cfg.vsrc==='imdb'&&!!(cfg.mdb||'').trim();
 const imKey=(T,id)=>T+id;
@@ -2140,14 +2224,16 @@ function showMenu(kind,btn){
   const m=$('#menu');m.innerHTML='';
   m.classList.add('on');
   if(kind==='sort'){
-    SORTS.forEach(([k,,full])=>{
+    m.classList.add('srt');
+    SORTS.forEach(([k])=>{
       if(!showM()&&(k==='md'||k==='ma'))return;
       const b=document.createElement('button');if(k===sort)b.className='cur';
-      b.textContent=full;
+      b.innerHTML='<div class="mi">'+(SORT_IC[k]||'')+'</div>';b.firstChild.appendChild(document.createTextNode(arLbl(k)));
       b.onclick=e=>{e.stopPropagation();sort=k;sorts[sortKey]=k;LS.setItem('sorts',JSON.stringify(sorts));closeLayer('menu');render()};
       m.appendChild(b);
     });
   }else{
+    m.classList.remove('srt');
     Object.entries(LISTS[kind]).forEach(([k,v])=>{
       const b=document.createElement('button');if(kind===cat&&k===views[kind])b.className='cur';
       b.innerHTML=`${EMO[k]||''} ${v} <span>${count(kind,k)}</span>`;
@@ -2162,7 +2248,10 @@ function showMenu(kind,btn){
   m.style.top=(r.bottom-h.top+2)+'px';
 }
 
-/* ---------- TMDB ---------- */
+/* ============================================================
+   09. TMDB: RICHIESTE, RICERCA, AGGIUNTA
+   tmdb(), ricerca, aggiunta di un titolo alle liste
+   ============================================================ */
 async function tmdb(path,params={}){
   const k=(cfg.tmdb||'').trim();
   if(!k){const e=new Error(t('err_key'));e.fatal=true;throw e}
@@ -2246,41 +2335,11 @@ async function doSearch(live){
     srMoreBtn();
   }catch(e){if(tok===srTok)$('#sMsg').textContent=e.message}
 }
-function askList(item,el){
-  pending={item,el};
-  $('#pickT').textContent=t('pick_t',item.name);
-  const box=$('#pickBtns');box.innerHTML='';
-  Object.entries(LISTS[ty(item)]).forEach(([k,v])=>{
-    const b=document.createElement('button');b.textContent=(EMO[k]||'')+' '+v;
-    b.onclick=()=>addItem(k);
-    box.appendChild(b);
-  });
-  openLayer('pick');
-}
-async function addItem(l){
-  if(!pending) return;
-  const {item,el}=pending;
-  if(ty(item)==='tv'){
-    if(isAct(l)){
-      const r=await askSeasons(item,0);
-      if(r===null||pending===null)return;
-      if(r>=0)l=applySeasonChoice(item,r,l);
-    }else if(l==='viste'){item.prog=total(item)||0}
-  }
-  pending=null;
-  item.list=l;
-  const T=ty(item);
-  if(picOn()) item.custom=picUrl(item);
-  db.unshift(item);save();render();
-  if(el)el.classList.add('done');
-  document.querySelectorAll('#res .c').forEach(e=>{if(e.dataset.k===T+item.id)e.classList.add('done')});
-  closeLayer('pick');
-  if(cur===item)renderDetail();
-  renderSugg();
-  if(item.v===3&&T==='tv'&&item.ms!==1)calcMin(item).then(()=>save()).catch(()=>{});
-}
 
-/* ---------- scheda ---------- */
+/* ============================================================
+   10. SCHEDA DEL TITOLO
+   Apertura e disegno della scheda: sfondo, trama, voti, generi
+   ============================================================ */
 function openItem(t,id,name,year,path){
   openDetail(findDb(t,id)||{id,type:t,name,year,path});
 }
@@ -2493,7 +2552,10 @@ async function mbFill(s){
   mbPend.delete(s);
 }
 const money=v=>{try{return new Intl.NumberFormat(LANG,{style:'currency',currency:'USD',currencyDisplay:'narrowSymbol',notation:'compact',maximumFractionDigits:1}).format(v)}catch(e){return '$'+Math.round(v/1e6)+' M'}};
-/* ordinamenti a schede: 1° tocco seleziona, 2° tocco sceglie il verso */
+/* ============================================================
+   11. ORDINAMENTI A SCHEDE E NETWORK/STUDIO
+   1° tocco seleziona, 2° tocco apre la tendina del verso; Network/Studio
+   ============================================================ */
 const SO_DEF={p:'popd',r:'recd',v:'votd'};
 const soGrp=o=>o==='popd'?'p':o.slice(0,3)==='rec'?'r':'v';
 function soPaint(el,o){
@@ -2509,7 +2571,7 @@ function soInit(el,get,set){
     const b=e.target.closest('button');if(!b)return;
     e.stopPropagation();
     const k=b.dataset.g,cur=get();
-    if(stack.includes('armenu')){closeLayer('armenu');if(soGrp(cur)===k)return}
+    if(armOn()){armClose();if(soGrp(cur)===k)return}
     if(soGrp(cur)!==k){set(SO_DEF[k]);soPaint(el,SO_DEF[k]);return}
     if(k==='p')return;
     const opts=k==='r'?[['recd','fs_r',SVG_CLK],['reca','fs_o',SVG_CLK]]:[['votd','fo_vd',FSIC.v],['vota','fo_va',FSIC.v]];
@@ -2642,7 +2704,10 @@ function renderTiles(s){
   box.hidden=!it.length;
 }
 
-/* ---------- MyDramaList (titoli coreani) ---------- */
+/* ============================================================
+   12. MYDRAMALIST
+   Dati MDL via Kuryana: ricerca, cast/crew, persona
+   ============================================================ */
 let mdc=jget('mdc',{});const mdPend=new Set(),mdFail={};
 const MDV=3;
 const mdBase=()=>(cfg.mdlu||'').trim().replace(/\/+$/,'');
@@ -3047,12 +3112,13 @@ async function openMdPerson(o){
     if(c0)ab.dataset.aid=c0.id;
     const on0=!!(c0&&archGet(c0.id));ab.className='parc'+(on0?' on':'');
     ab.innerHTML=SVG_AR+'<span class="bd">'+(on0?'✓':'+')+'</span>';ab.setAttribute('aria-label',t('ar_t'));
-    ab.onclick=async()=>{
+    ab.onclick=async ev=>{
+      ev.stopPropagation();
       ab.disabled=true;
       const a=await mdTmdbPerson({pid:o.pid,n:d.name||o.n,nn:o.n});
       ab.disabled=false;
       if(!a){toast(t('ar_nf'));return}
-      ab.dataset.aid=a.id;archTap(a);
+      ab.dataset.aid=a.id;archTap(a,ab);
     };
     nr.appendChild(ab)}
   w.appendChild(nr);
@@ -3111,7 +3177,10 @@ function mdCard(s,o,crew){
   d.className='go';d.onclick=()=>mdOpen(s,o,crew);
   return d;
 }
-/* ---------- recensioni MyDramaList ---------- */
+/* ============================================================
+   13. RECENSIONI MYDRAMALIST
+   Recensioni MDL nella scheda
+   ============================================================ */
 let rvc=jget('rvc',{});
 let rv=null;
 const RV_TTL=12096e5;
@@ -3219,6 +3288,10 @@ function openMdCast(){
   openLayer('mcast',true);
   $('#mcast .body').scrollTop=0;
 }
+/* ============================================================
+   14. SCHEDA: CREW, PIATTAFORME, CAST, TRAILER, METADATI
+   Crew e cast, dove guardare, trailer, caricamento dei dettagli TMDB
+   ============================================================ */
 function renderCrew(s){
   renderMdLine(s);
   const W=$('#dCrewW'),box=$('#dCrew');box.innerHTML='';
@@ -3426,7 +3499,10 @@ async function calcMin(s){
 function renderDetailIf(s){if(cur===s&&$('#detail').classList.contains('on'))renderDetail()}
 function setCustom(v){altOpen=false;$('#alts').innerHTML='';cur.custom=v;save();render();$('#dImg').src=poster(cur,'w500');paintPoTabs()}
 
-/* ---------- suggeriti (globali o solo coreani) ---------- */
+/* ============================================================
+   15. SUGGERITI
+   Titoli suggeriti, collezione
+   ============================================================ */
 const sgMode=()=>cfg.sugg==='ko'?'ko':'all';
 let sgOv=null,sgOvFor=null;
 const sgModeD=s=>(sgOv&&sgOvFor===s)?sgOv:sgMode();
@@ -3527,7 +3603,10 @@ function renderSugg(){
   });
 }
 
-/* ---------- filmografia di un attore ---------- */
+/* ============================================================
+   16. PAGINA ATTORE (FILMOGRAFIA)
+   getFilmo, openActor, renderActor: mosaico, pillole, ordinamento
+   ============================================================ */
 const SKIP_G=[10767,10764,10763]; /* talk show, reality, notizie */
 let avw=LS.getItem('avw')==='grid'?'grid':'list';
 let actorToken=0;
@@ -3628,17 +3707,20 @@ async function renderActor(a){
   const ent=astack.find(x=>x.a===a);
   $('#aTitle').textContent=a.n;
   $('#aView').textContent=avw==='grid'?'☰':'▦';
+  $('#aArch').hidden=!archGet(a.id,akOf(a));
+  /* la tendina condivisa non deve essere dentro la pagina che sto per svuotare */
+  {if(armOn())armClose();const am0=$('#arMenu');if(am0&&am0.parentNode!==$('#arch'))$('#arch').appendChild(am0)}
   const B=$('#aBody');B.innerHTML='';
   const hd=document.createElement('div');hd.className='phd';
   const ph=document.createElement('div');ph.className='pph';
   const setPhoto=p=>{ph.innerHTML='';if(p){const im=document.createElement('img');im.src=IMG+'w342'+p;ph.appendChild(im)}else ph.textContent=(a.n||'?').charAt(0)};
-  setPhoto(a.p);
+  {const ae=archGet(a.id,akOf(a));
+   if(ae&&ae.fp)actorPhoto(ph,a,ae);else setPhoto(a.p)}
   const side=document.createElement('div');side.className='pside';
   const nm=document.createElement('div');nm.className='pnm';nm.textContent=a.n;
   const nr=document.createElement('div');nr.className='pnr';nr.appendChild(nm);
-  {const ab=document.createElement('button');const on0=!!archGet(a.id,akOf(a));ab.className='parc'+(on0?' on':'');ab.innerHTML=SVG_AR+'<span class="bd">'+(on0?'✓':'+')+'</span>';ab.setAttribute('aria-label',t('ar_t'));ab.onclick=()=>archTap(a);nr.appendChild(ab)}
+  {const ab=document.createElement('button');const on0=!!archGet(a.id,akOf(a));ab.className='parc'+(on0?' on':'');ab.innerHTML=SVG_AR+'<span class="bd">'+(on0?'✓':'+')+'</span>';ab.setAttribute('aria-label',t('ar_t'));ab.onclick=ev=>{ev.stopPropagation();archTap(a,ab)};nr.appendChild(ab)}
   side.appendChild(nr);hd.append(ph,side);
-  {const am=$('#arMenu');if(am.parentNode!==$('#arch')){if(stack.includes('armenu'))closeLayer('armenu');$('#arch').appendChild(am)}}
   const phw=document.createElement('div');phw.className='phw';phw.appendChild(hd);B.appendChild(phw);
   const tabs=document.createElement('div');tabs.className='ptabs';tabs.hidden=true;B.appendChild(tabs);
   const body=document.createElement('div');B.appendChild(body);
@@ -3695,7 +3777,7 @@ async function renderActor(a){
     const sbT=()=>{const k=(ent&&ent.fs)||'r';sb.innerHTML=FSIC[k]+'<span></span><i>▾</i>';sb.querySelector('span').textContent=t('fs_'+k);sb.setAttribute('aria-label',t('fs_q'))};
     sb.onclick=ev=>{
       ev.stopPropagation();
-      if(stack.includes('armenu')){closeLayer('armenu');return}
+      if(armOn()){armClose();return}
       if(!ent)return;
       arMenu(sb,FS.map(k=>[k,t('fs_'+k),FSIC[k]]),(ent&&ent.fs)||'r',k=>{ent.fs=k;sbT();paint()},$('#aBody'));
     };
@@ -3706,7 +3788,7 @@ async function renderActor(a){
     };
     [['tv',CAT.tv],['movie',CAT.movie]].forEach(([k,lab])=>{
       const b=document.createElement('button');b.dataset.t=k;b.setAttribute('aria-label',lab);
-      b.onclick=ev=>{ev.stopPropagation();if(stack.includes('armenu'))closeLayer('armenu');tab=k;if(ent)ent.tab=k;paint()};
+      b.onclick=ev=>{ev.stopPropagation();if(armOn())armClose();tab=k;if(ent)ent.tab=k;paint()};
       btns[k]=b;tabs.appendChild(b);
     });
     const tabPaint=()=>Object.keys(btns).forEach(k=>{
@@ -3720,7 +3802,10 @@ async function renderActor(a){
   }catch(e){if(tok===actorToken)st.textContent=e.message}
 }
 
-/* ---------- archivio attori ---------- */
+/* ============================================================
+   17. ARCHIVIO ATTORI
+   Pagina Attori: archivio, hero, tendine (arMenu), filtri
+   ============================================================ */
 let ARCH=jget('arch',[]);if(!Array.isArray(ARCH))ARCH=[];
 const saveArch=()=>{try{LS.setItem('arch',JSON.stringify(ARCH))}catch(e){toast(t('memfull'));return false}return true};
 const archGet=(id,k)=>ARCH.find(x=>x.id===id&&(x.k||'a')===(k||'a'));
@@ -3728,7 +3813,21 @@ const akOf=a=>a&&a.m==='crew'?'c':'a';
 const arKind=e=>e.k||'a';
 const ekey=e=>e.id+arKind(e);
 const SVG_AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h12a2 2 0 012 2v16H7a2 2 0 01-2-2z"/><circle cx="12" cy="9.5" r="2.5"/><path d="M7.5 16c.8-2.2 2.4-3 4.5-3s3.7.8 4.5 3"/><path d="M5 7H3M5 12H3M5 17H3"/></svg>';
+/* foto della scheda attore: se è nell'archivio vale quella scelta (versione grande TMDB, miniatura salvata se offline) */
+function actorPhoto(ph,a,ae){
+  ph.innerHTML='';
+  const fp=ae&&ae.fp?ae.fp:a.p;
+  if(fp){
+    const im=document.createElement('img');im.alt='';
+    if(ae&&ae.img)im.onerror=()=>{im.onerror=null;im.src=ae.img};
+    im.src=IMG+'w342'+fp;ph.appendChild(im);
+  }else if(ae&&ae.img){const im=document.createElement('img');im.alt='';im.src=ae.img;ph.appendChild(im)}
+  else ph.textContent=(a.n||'?').charAt(0);
+}
 function paintArcBtn(){
+  {const c0=astack.length&&astack[astack.length-1].a;if(c0)$('#aArch').hidden=!archGet(c0.id,akOf(c0))}
+  {const cur=astack.length&&astack[astack.length-1].a,ph=cur&&document.querySelector('#aBody .pph');
+   if(ph)actorPhoto(ph,cur,archGet(cur.id,akOf(cur)))}
   const b=document.querySelector('#aBody .parc');
   if(b&&astack.length){const on=!!archGet(astack[astack.length-1].a.id,akOf(astack[astack.length-1].a));b.classList.toggle('on',on);const d=b.querySelector('.bd');if(d)d.textContent=on?'✓':'+'}
   document.querySelectorAll('#pList .parc').forEach(x=>{const on=!!(x.dataset.aid&&archGet(+x.dataset.aid));x.classList.toggle('on',on);const d=x.querySelector('.bd');if(d)d.textContent=on?'✓':'+'})
@@ -3799,19 +3898,38 @@ $('#apkOk').onclick=async()=>{
 };
 $('#apkX').onclick=()=>closeLayer('apk');
 $('#apk').onclick=e=>{if(e.target.id==='apk')closeLayer('apk')};
-async function archTap(a){
+const SVG_CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>';
+const SVG_BIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v6M14 11v6"/></svg>';
+function archTap(a,btn){
   const e=archGet(a.id,akOf(a));
   if(!e){archPick(a);return}
-  const v=await dlg({msg:a.n,choices:[t('ar_chg'),t('ar_rm')],sel:-1});
-  if(v===0)setTimeout(()=>archPick(a),0);
-  else if(v===1){ARCH=ARCH.filter(x=>!(x.id===a.id&&arKind(x)===akOf(a)));saveArch();paintArcBtn()}
+  if(armOn()){armClose();return}
+  const host=btn&&btn.closest('#mpers')?$('#mpers'):$('#aBody');
+  arMenu(btn,[['chg',t('ar_chg'),SVG_CAM],['rm',t('ar_rm'),SVG_BIN,'rmv']],null,k=>{
+    if(k==='chg')setTimeout(()=>archPick(a),0);
+    else{ARCH=ARCH.filter(x=>!(x.id===a.id&&arKind(x)===akOf(a)));saveArch();paintArcBtn()}
+  },host);
 }
 const arSeen=e=>{
   if(!e.fl||!e.fl.length)return [];
+  dbIdx();
+  const byDa=(x,y)=>String(y.da||'').localeCompare(String(x.da||''));
+  const okL=x=>x.list===DEF[ty(x)]||isAct(x.list)||x.list==='vedere'||x.list==='priorita';
+  if(!_fdDup){
+    const r=[];
+    new Set(e.fl).forEach(k=>{const x=_fdM.get(k);if(x&&ty(x)+x.id===k&&okL(x))r.push(x)});
+    return r.sort((x,y)=>_fdP.get(x)-_fdP.get(y)).sort(byDa);
+  }
   const S=new Set(e.fl);
   return db.filter(x=>S.has(ty(x)+x.id)&&(x.list===DEF[ty(x)]||isAct(x.list)||x.list==='vedere'||x.list==='priorita')).sort((x,y)=>String(y.da||'').localeCompare(String(x.da||'')));
 };
-const arDone=e=>arSeen(e).filter(x=>x.list===DEF[ty(x)]).sort((x,y)=>(+y.year||0)-(+x.year||0));
+/* attività recente di un attore: aggiunta all'archivio oppure ultimo suo titolo messo in una lista */
+const arAct=e=>{
+  let m=e.ts||0;
+  if(e.fl&&e.fl.length){dbIdx();new Set(e.fl).forEach(k=>{const x=_fdM.get(k);if(x&&x.da){const v=Date.parse(x.da);if(v>m)m=v}})}
+  return m;
+};
+const arDone=(e,sn)=>(sn||arSeen(e)).filter(x=>x.list===DEF[ty(x)]).sort((x,y)=>(+y.year||0)-(+x.year||0));
 let arSort=(()=>{try{return LS.getItem('ars')||'az'}catch(e){return 'az'}})();
 if(!['az','rc','sn'].includes(arSort))arSort='az';
 let arG=(()=>{try{return LS.getItem('arg')||'all'}catch(e){return 'all'}})();
@@ -3835,6 +3953,8 @@ const SVG_AZ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const SVG_CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>';
 const SVG_CAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>';
 const FSIC={r:SVG_CLK,o:SVG_CLK,p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',v:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>'};
+const SVG_MYR='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+const SORT_IC={recent:SVG_CLK,old:SVG_CLK,az:SVG_AZ,za:SVG_AZ,yd:SVG_CAL,ya:SVG_CAL,vd:FSIC.v,va:FSIC.v,md:SVG_MYR,ma:SVG_MYR};
 const arSortIc={recent:SVG_CLK,old:SVG_CLK,az:SVG_AZ,za:SVG_AZ,yd:SVG_CAL,ya:SVG_CAL,rc:SVG_CLK,get sn(){return lySvg('viste')}};
 async function archGen(e){
   if(e.g!==undefined&&e.dp!==undefined)return false;
@@ -3846,17 +3966,22 @@ const AR_VG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const AR_VL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
 const arLbl=k=>(k==='recent'?t('s_recent')+' ↓':k==='old'?t('s_recent')+' ↑':t('s_'+k));
 const AR_SORTS=['recent','old','az','za','yd','ya'];
+/* tendina condivisa: non usa la pila delle schermate (niente voci nella cronologia, quindi non può sfalsare il tasto indietro) */
+const armOn=()=>{const m=document.getElementById('arMenu');return !!(m&&m.classList.contains('on'))};
+function armClose(){const m=document.getElementById('arMenu');if(m)m.classList.remove('on')}
 function arMenu(btn,items,cur,cb,inSc){
-  const m=$('#arMenu');m.innerHTML='';
-  items.forEach(([k,txt,ic])=>{
-    const b=document.createElement('button');if(k===cur)b.className='cur';
+  let m=$('#arMenu');
+  if(!m){m=document.createElement('div');m.id='arMenu';m.className='menu';$('#arch').appendChild(m)}
+  m.innerHTML='';
+  items.forEach(([k,txt,ic,cls])=>{
+    const b=document.createElement('button');if(k===cur)b.className='cur';if(cls)b.classList.add(cls);
     if(ic){const d=document.createElement('div');d.className='mi';d.innerHTML=ic;d.appendChild(document.createTextNode(txt));b.appendChild(d)}else b.textContent=txt;
-    b.onclick=ev=>{ev.stopPropagation();closeLayer('armenu');cb(k)};
+    b.onclick=ev=>{ev.stopPropagation();armClose();cb(k)};
     m.appendChild(b);
   });
   const host=inSc&&inSc.nodeType?inSc:inSc?$('#arScroll'):$('#arch');
   if(m.parentNode!==host)host.appendChild(m);
-  if(!stack.includes('armenu'))openLayer('armenu');
+  m.classList.add('on');
   const h=host.getBoundingClientRect(),r=btn.getBoundingClientRect();
   if(inSc){
     const left=Math.max(8,Math.min(r.left-h.left,h.width-m.offsetWidth-8));
@@ -3875,13 +4000,14 @@ function paintArch(skip){
   $('#arSort').textContent=t('ars_'+arSort)+' ▾';
   if(!arOfK().length){const m=document.createElement('div');m.className='msg';m.textContent=t(arK==='a'?'ar_empty':'ar_empty_c');B.appendChild(m);return}
   if(!arList().length){const m=document.createElement('div');m.className='msg';m.textContent=t('ar_none');B.appendChild(m);return}
-  const rows=arList().map(e=>({e,s:arSeen(e),dn:arDone(e)}));
+  const rows=arList().map(e=>({e,s:arSeen(e),dn:null}));
+  rows.forEach(r=>{r.dn=arDone(r.e,r.s);r.ac=arAct(r.e)});
   const az=(x,y)=>String(x.e.n||'').localeCompare(String(y.e.n||''),undefined,{sensitivity:'base'});
-  if(arSort==='rc')rows.sort((x,y)=>(y.e.ts||0)-(x.e.ts||0));
+  if(arSort==='rc')rows.sort((x,y)=>y.ac-x.ac||az(x,y));
   else if(arSort==='sn')rows.sort((x,y)=>y.dn.length-x.dn.length||az(x,y));
   else rows.sort(az);
   rows.forEach(({e,s,dn})=>{
-    const d=document.createElement('div');d.className='arw'+(arOpen.has(ekey(e))&&s.length?' open':'');
+    const d=document.createElement('div');d.className='arw'+(arOpen.has(ekey(e))&&s.length?' open':'');d.dataset.k=ekey(e);
     const hd=document.createElement('div');hd.className='ah';
     const ph=document.createElement('div');ph.className='arp';
     const src=e.img||(e.fp?IMG+'w185'+e.fp:'');
@@ -3915,6 +4041,12 @@ function paintArch(skip){
         d.classList.toggle('open',arOpen.has(ekey(e)));fill();
       };
       const fill=()=>{
+        /* tiene ferma la scheda sullo schermo quando cambia altezza (cambio lista, vista, ordinamento) */
+        const sc0=$('#arScroll'),top0=d.isConnected?d.getBoundingClientRect().top:null;
+        fill0();
+        if(top0!==null&&d.isConnected&&sc0){const dl=d.getBoundingClientRect().top-top0;if(dl)sc0.scrollTop+=dl}
+      };
+      const fill0=()=>{
         d.querySelectorAll('.pg,.arl').forEach(o=>o.remove());
         const oo=d.querySelector('.apn');if(oo)oo.remove();
         ctl.innerHTML='';
@@ -3929,7 +4061,7 @@ function paintArch(skip){
           bt.innerHTML=lySvg(st.l)+'<span></span><i>▾</i>';
           bt.querySelector('span').textContent=(LISTS[st.c][st.l]||st.l)+' ('+cnt(st.l)+')';
           bt.onclick=ev=>{ev.stopPropagation();
-            if(stack.includes('armenu')){closeLayer('armenu');return}
+            if(armOn()){armClose();return}
             arMenu(bt,lists.map(l=>[l,(LISTS[st.c][l]||l)+' ('+cnt(l)+')',lySvg(l)]),st.l,k=>{st.l=k;fill()},true)};
           pl.appendChild(bt)}
         ctl.appendChild(pl);
@@ -3946,7 +4078,7 @@ function paintArch(skip){
         vb.onclick=ev=>{ev.stopPropagation();st.v=st.v==='l'?'g':'l';fill()};
         const sb=document.createElement('button');sb.className='aps';sb.textContent=arLbl(st.s)+' ▾';
         sb.onclick=ev=>{ev.stopPropagation();
-          if(stack.includes('armenu')){closeLayer('armenu');return}
+          if(armOn()){armClose();return}
           arMenu(sb,AR_SORTS.map(k=>[k,k==='recent'||k==='old'?arLbl(k):t('sf_'+k),arSortIc[k]]),st.s,k=>{st.s=k;fill()},true)};
         pc.append(pt,vb,sb);ctl.appendChild(pc);
         let list=s.filter(x=>ofT(x)&&x.list===st.l);
@@ -4006,6 +4138,50 @@ async function archRefresh(){
     }
   }finally{arBusy=false}
 }
+/* mosaico dritto dell'hero Attori: 2 file che scorrono lente (la prima verso destra, la seconda verso sinistra);
+   la foto dell'attore e' l'ultima tessera della prima riga (in alto a destra) e resta ferma. it = [{t,id,n,y,p}] */
+const SELF_RE=/^\s*(self|himself|herself|themselves)\b/i;
+function arMosaic(it0,mkPh,eager){
+  const T=heroShuf(it0).slice(0,20),n=T.length;
+  const one=n<=2;
+  const rows=one?[T]:[T.slice(0,Math.ceil(n/2)),T.slice(Math.ceil(n/2))];
+  const mr=document.createElement('div');mr.className='pmr';
+  const unit=one?175:89;
+  rows.forEach((r,i)=>{
+    const rl=document.createElement('div');rl.className='mrl';
+    const rv=document.createElement('div');rv.className='mrv';
+    const row=document.createElement('div');row.className='mrw';
+    const mk=x=>{const c=document.createElement('div');c.className='mpo';const im=document.createElement('img');im.alt='';im.decoding='async';if(!eager)im.loading='lazy';
+      im.addEventListener('load',()=>im.classList.add('ld'));fillImg(im,x.t,x.id,x.p||'','w185');if(im.complete&&im.naturalWidth)im.classList.add('ld');
+      c.appendChild(im);c.onclick=ev=>{ev.stopPropagation();openItem(x.t,x.id,x.n,x.y,x.p||'')};return c};
+    if(one){row.classList.add('st');r.forEach(x=>row.appendChild(mk(x)))}
+    else{
+      const reps=Math.max(1,Math.ceil(480/(r.length*unit)));
+      for(let k=0;k<reps*2;k++)r.forEach(x=>row.appendChild(mk(x)));
+      row.classList.add('go');if(i===0)row.classList.add('rev');
+      row.style.setProperty('--d',Math.round(r.length*reps*unit*0.065)+'s');
+    }
+    rv.appendChild(row);rl.appendChild(rv);if(i===0)rl.appendChild(mkPh());mr.appendChild(rl);
+  });
+  return mr;
+}
+/* titoli in piu' dalla filmografia (salvati una volta sola in 'arx', cosi' il mosaico e' subito completo) */
+let ARX=jget('arx',{});if(!ARX||typeof ARX!=='object'||Array.isArray(ARX))ARX={};
+const arxKey=e=>e.id+(arKind(e)==='c'?'c':'a');
+const arxGet=e=>{const v=ARX[arxKey(e)];return v&&Date.now()-(v.ts||0)<30*864e5?v.l:null};
+async function arxLoad(e){
+  const g=arxGet(e);if(g)return g;
+  const l=await getFilmo(e.id,arKind(e)==='c'?'crew':'act');
+  let X=l.filter(x=>x.p&&!SELF_RE.test(x.ch||''));
+  const good=X.filter(x=>(x.vn||0)>=5||(x.ec||0)>=3);
+  if(good.length>=12)X=good;
+  X.sort((a,b)=>(b.po||0)-(a.po||0));
+  const out=X.slice(0,30).map(x=>({t:x.t,id:x.id,n:x.n,y:x.y,p:x.p}));
+  ARX[arxKey(e)]={ts:Date.now(),l:out};
+  try{LS.setItem('arx',JSON.stringify(ARX))}catch(er){}
+  return out;
+}
+const arPick=(own,ex)=>{const have=new Set(own.map(x=>x.t+x.id));return own.concat(heroShuf(ex.filter(x=>!have.has(x.t+x.id))).slice(0,Math.max(0,16-own.length)))};
 function arHeroPaint(){
   const h=$('#arHero'),box=$('#arHeroBox');
   if(cfg.hat===false){h.classList.add('nh');box.innerHTML='';return}
@@ -4013,7 +4189,7 @@ function arHeroPaint(){
   heroShuf(arList()).forEach(e=>{
     if(pool.length>=20||!e.fl||!e.fl.length)return;
     const F=new Set(e.fl);
-    const T=db.filter(x=>F.has(ty(x)+x.id)&&(x.list===DEF[ty(x)]||x.list==='vedere')&&x.path);
+    const T=db.filter(x=>F.has(ty(x)+x.id)&&x.path);
     if(T.length)pool.push({e,T});
   });
   if(!pool.length){h.classList.add('nh');box.innerHTML='';return}
@@ -4021,26 +4197,30 @@ function arHeroPaint(){
   box.innerHTML='';
   const tr=document.createElement('div');tr.className='htr';
   const dots=document.createElement('div');dots.className='hdots';
+  if(box._io)box._io.forEach(o=>o.disconnect());box._io=[];
+  let io=null;try{io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('off',!e.isIntersecting);if(e.isIntersecting&&e.target._ld)setTimeout(()=>{if(e.target._ld&&!e.target.classList.contains('off'))e.target._ld()},400)}),{root:tr,threshold:.1});box._io.push(io);
+    const io2=new IntersectionObserver(es=>es.forEach(e=>box.classList.toggle('off',!e.isIntersecting)));io2.observe(box);box._io.push(io2)}catch(e){io={observe(){}}}
+  const need=[];
   pool.forEach((x,i)=>{
     const sl=document.createElement('div');sl.className='hs';
-    const mo=document.createElement('div');mo.className='amos';
-    const n=x.T.length,cols=n<=3?3:n<=8?4:5;
-    const rows=Math.ceil(450/(360*1.4/cols*1.5))+1;
-    const need=cols*rows;let seq=[];
-    while(seq.length<need)seq=seq.concat(heroShuf(x.T));
-    seq=seq.slice(0,need);
-    seq.forEach(t0=>{
-      const c=document.createElement('div');c.className='amp';c.style.flexBasis=(100/cols)+'%';
-      const im=document.createElement('img');im.alt='';im.decoding='async';if(i>0)im.loading='lazy';fillImg(im,ty(t0),t0.id,'','w185');
-      c.appendChild(im);mo.appendChild(c);
-    });
+    const own=x.T.map(y=>({t:ty(y),id:y.id,n:y.name,y:y.year,p:y.path||''}));
+    const go=()=>openActor({id:x.e.id,n:x.e.n,p:x.e.fp||'',m:arKind(x.e)==='c'?'crew':'act'});
+    const mkPh=()=>{
+      const ap=document.createElement('div');ap.className='ahp';
+      const src=x.e.img||(x.e.fp?IMG+'w185'+x.e.fp:'');
+      if(src){const pi=document.createElement('img');pi.alt='';pi.src=src;ap.appendChild(pi)}
+      else ap.textContent=Array.from((x.e.n||'?').trim())[0]||'?';
+      ap.onclick=ev=>{ev.stopPropagation();go()};return ap;
+    };
     const inf=document.createElement('div');inf.className='ahin';
-    const src=x.e.img||(x.e.fp?IMG+'w185'+x.e.fp:'');
-    if(src){const pi=document.createElement('img');pi.alt='';pi.src=src;inf.appendChild(pi)}
-    else inf.appendChild(Object.assign(document.createElement('div'),{className:'ph',textContent:Array.from((x.e.n||'?').trim())[0]||'?'}));
-    const b=document.createElement('b');b.textContent=x.e.n;inf.appendChild(b);
-    sl.append(mo,inf);
-    sl.onclick=()=>openActor({id:x.e.id,n:x.e.n,p:x.e.fp||'',m:arKind(x.e)==='c'?'crew':'act'});
+    const b=document.createElement('b');b.textContent=x.e.n;b.onclick=ev=>{ev.stopPropagation();go()};inf.appendChild(b);
+    sl.appendChild(inf);
+    const put=items=>{const m=arMosaic(items,mkPh,i<2);sl.insertBefore(m,inf)};
+    const ex0=own.length<12?arxGet(x.e):null;
+    if(own.length>=12)put(own);
+    else if(ex0)put(arPick(own,ex0));
+    else need.push({x,own,put});
+    try{io.observe(sl)}catch(e){}
     tr.appendChild(sl);dots.appendChild(document.createElement('i'));
   });
   const upd=()=>{const i=Math.round(tr.scrollLeft/(tr.clientWidth||1));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))};
@@ -4048,6 +4228,15 @@ function arHeroPaint(){
   tr.addEventListener('touchstart',()=>{box._tt=Date.now()},{passive:true});
   box.append(tr,dots);box._tr=tr;box._n=pool.length;upd();
   if(!heroBoxes.includes(box))heroBoxes.push(box);
+  /* slide con pochi titoli: completo con la filmografia in silenzio, una alla volta */
+  const tk=box._tk=(box._tk||0)+1;
+  (async()=>{for(const q of need){
+    if(box._tk!==tk)return;
+    let ex=null;try{ex=await arxLoad(q.x.e)}catch(e){}
+    if(box._tk!==tk)return;
+    q.put(ex&&ex.length?arPick(q.own,ex):q.own);
+    await new Promise(r=>setTimeout(r,250));
+  }})();
 }
 function openArch(){if(!stack.includes('arch')){arOpen.clear();Object.keys(arSt).forEach(k=>delete arSt[k])}openLayer('arch',stack.includes('arch'));paintArch();arHeroPaint();$('#arScroll').scrollTop=0}
 function arTabsPaint(){
@@ -4065,11 +4254,11 @@ function arTabsPaint(){
     b.onclick=ev=>{
       ev.stopPropagation();
       if(k!==arK){
-        if(stack.includes('armenu'))closeLayer('armenu');
+        if(armOn())armClose();
         arK=k;try{LS.setItem('ark',arK)}catch(e){}
         paintArch(true);arHeroPaint();return;
       }
-      if(stack.includes('armenu')){closeLayer('armenu');return}
+      if(armOn()){armClose();return}
       if(arK==='a')arMenu(b,[['all',t('sg_all')+' ('+arOfK().length+')',SVG_ALL],['m','('+arGN('m')+')','<span class="gl">'+AR_GS.m+'</span>'],['f','('+arGN('f')+')','<span class="gl">'+AR_GS.f+'</span>']],arG,v=>{arG=v;try{LS.setItem('arg',arG)}catch(e){}paintArch(true);arHeroPaint()});
       else arMenu(b,[['all',t('sg_all')+' ('+arOfK().length+')',SVG_ALL],['d',t('ar_dir')+' ('+arCN('d')+')',SVG_DIR],['w',t('ar_wri')+' ('+arCN('w')+')',SVG_WRI],['o',t('ar_oth')+' ('+arCN('o')+')',SVG_OTH]],arC,v=>{arC=v;try{LS.setItem('arc',arC)}catch(e){}paintArch(true);arHeroPaint()});
     };
@@ -4077,15 +4266,18 @@ function arTabsPaint(){
   });
 }
 $('#arClose').onclick=()=>closeLayer('arch');
-$('#arScroll').addEventListener('scroll',()=>{const bar=$('#arBar'),h=$('#arHero');bar.classList.toggle('stk',$('#arScroll').scrollTop>=h.offsetHeight-15)},{passive:true});
+$('#arScroll').addEventListener('scroll',()=>{const bar=$('#arBar'),h=$('#arHero');bar.classList.toggle('stk',$('#arScroll').scrollTop>=h.offsetHeight-1)},{passive:true});
 $('#arSort').onclick=ev=>{
   ev.stopPropagation();
-  if(stack.includes('armenu')){closeLayer('armenu');return}
+  if(armOn()){armClose();return}
   arMenu($('#arSort'),['az','rc','sn'].map(k=>[k,t('ars_'+k),arSortIc[k]]),arSort,k=>{arSort=k;try{LS.setItem('ars',arSort)}catch(e){}paintArch(true)});
 };
 $('#bArc').onclick=()=>{if(stack[stack.length-1]!=='arch')openArch()};
 
-/* ---------- episodi (solo serie) ---------- */
+/* ============================================================
+   18. EPISODI
+   Elenco episodi e stagioni di una serie
+   ============================================================ */
 async function openEps(){
   const s=cur;
   $('#eTitle').textContent=s.name;
@@ -4168,7 +4360,10 @@ async function showSeason(s,n){
   L.scrollTop=0;
 }
 
-/* ---------- eventi ---------- */
+/* ============================================================
+   19. EVENTI E UTILITA DI INTERFACCIA
+   Menu, cronologia di ricerca, link esterni, zoom e download immagini, listener
+   ============================================================ */
 function toggleMenu(kind,btn,e){
   e.stopPropagation();
   if(stack.includes('menu')){
@@ -4183,7 +4378,7 @@ document.querySelectorAll('.ddb').forEach(btn=>btn.onclick=e=>{
 });
 $('#bSort').onclick=e=>toggleMenu('sort',$('#bSort'),e);
 $('#bView').onclick=()=>{vmode=vmode==='list'?'grid':'list';try{LS.setItem('vw',vmode)}catch(e){}render()};
-document.addEventListener('click',()=>{closeLayer('menu');closeLayer('armenu')});
+document.addEventListener('click',()=>{closeLayer('menu');armClose()});
 let shist=jget('sh',[]);
 function addHist(q,typed){
   q=(q||'').trim();if(!q)return;
@@ -4427,7 +4622,10 @@ $('#dBgTmdb').onclick=async()=>{
   }catch(e){box.innerHTML='<div class="msg" style="grid-column:1/-1">'+e.message+'</div>'}
 };
 
-/* ---------- stagioni: spunte in sequenza ---------- */
+/* ============================================================
+   20. STAGIONI (SPUNTE)
+   Spunte episodi in sequenza, scelta stagioni
+   ============================================================ */
 let seasS=null;const seasOpen=new Set();
 const seasOf=s=>(s.seasons||[]).slice().sort((a,b)=>a.n-b.n);
 function seasBounds(s){let a=0;return seasOf(s).map(x=>{const r={n:x.n,c:x.c,from:a,to:a+x.c};a+=x.c;return r})}
@@ -4493,20 +4691,10 @@ function applySeasonChoice(s,r,k){
   if(r===b.length&&b.length>=2){s.prog=total(s)||b[b.length-1].to;return 'viste'}
   s.prog=seasP(b,r);return k;
 }
-async function moveTo(s,k){
-  const from=s.list,T=ty(s),act=isAct;
-  if(T==='tv'){
-    const askIt=(k==='guardando'&&from!=='guardando'&&from!=='pausa')||((k==='abbandonate'||k==='pausa')&&!act(from));
-    if(askIt){
-      const r=await askSeasons(s,s.prog||0);
-      if(r===null)return;
-      if(r>=0)k=applySeasonChoice(s,r,k);
-    }else if(k==='viste'){s.prog=total(s)||s.prog||0}
-    else if(k==='vedere'||k==='indeciso'||k==='priorita')s.prog=0;
-  }
-  if(s.list!==k)listChanged(s);
-  s.list=k;save();render();if(cur===s)renderDetail();
-}
+/* ============================================================
+   21. MODIFICA VOCE E SCELTA LISTA
+   Spostamento tra liste, finestra di modifica (stato, data, voto, note)
+   ============================================================ */
 
 /* finestra di modifica lista */
 let edt=null;
@@ -4570,7 +4758,10 @@ $('#eSeasB').onclick=async()=>{
   edtPaint();
 };
 
-/* ---------- filtri della ricerca ---------- */
+/* ============================================================
+   22. FILTRI DELLA RICERCA
+   Filtri (generi, anni, paesi) e ricerca filtrata
+   ============================================================ */
 const flt={on:false,g:'',y1:'',y2:'',o:'recent'};
 let fltCur=null,fltTok=0;const glc={};
 function paintFlt(){$('#sFlt').classList.toggle('act',flt.on)}
@@ -4638,7 +4829,10 @@ $('#fReset').onclick=()=>{fltReset();$('#res').innerHTML='';$('#res').classList.
 $('#fMore').onclick=()=>{if(flt.on)runFilter(false);else searchMore()};
 $('#flt').onclick=e=>{if(e.target.id==='flt')closeLayer('flt')};
 
-/* ---------- campo Note con la tastiera ---------- */
+/* ============================================================
+   23. CAMPO NOTE
+   Comportamento del campo Note con la tastiera
+   ============================================================ */
 function edtNoteTop(){
   const box=$('#edt .edtbox'),ta=$('#eNote');if(!box||!ta||!$('#edt').classList.contains('kb'))return;
   box.scrollTop+=ta.getBoundingClientRect().top-box.getBoundingClientRect().top-12;
@@ -4701,7 +4895,10 @@ $('#pTot').onclick=()=>{
   });
 };
 
-/* ---------- liste MDBList ---------- */
+/* ============================================================
+   24. LISTE MDBLIST
+   Liste MDBList: caricamento, schede, pagina
+   ============================================================ */
 let ml=jget('ml',{});
 const ML_LIM=40;
 let mlCur=null,mlTok=0;
@@ -4886,6 +5083,10 @@ function mdupCard(x,lst){
   return d;
 }
 
+/* ============================================================
+   25. PROSSIME USCITE
+   Pagina Prossime uscite (TMDB e MDL)
+   ============================================================ */
 function openUp(){
   mlPush();
   $('#mTitle').textContent=t('upc');
@@ -4949,6 +5150,10 @@ const TL_CC='JP|CN|HK|US|GB|FR|ES|DE|IT|CA|AU';
 let tlKw=LS.getItem('tlkw')||'';
 const TL_PV=/^(netflix|amazon prime video|prime video|disney|apple tv|paramount|hbo|max\b|hulu|starz|amc|now( tv)?$|sky go|peacock)/i;
 let tlPv=null,tlPvP=null;
+/* ============================================================
+   26. LISTE TMDB
+   Liste TMDB (Network/Studio, generi, piattaforme, suggeriti globali)
+   ============================================================ */
 function tlPvRead(cc){try{const j=JSON.parse(LS.getItem('tlpv_'+cc)||'null');if(j&&j.v===1)return j}catch(e){}return null}
 function tlPrep(){
   if(!(cfg.tmdb||'').trim())return Promise.resolve();
@@ -5160,6 +5365,10 @@ function xCard(x){
   d.onclick=()=>openItem(x.t,x.id,x.n,x.y,'');
   return d;
 }
+/* ============================================================
+   27. EXPLORE
+   Pagina Explore e cast da TMDB
+   ============================================================ */
 function openExplore(){
   if(!(cfg.mdb||'').trim()){toast(t('mdb_nokey'));return}
   const T=$('#explore .bar strong');T.textContent=t('explore');
@@ -5307,6 +5516,10 @@ const settingsVals=()=>({tmdb:$('#kTmdb').value.trim(),pic:$('#kPic').value.trim
 const curVals=()=>({tmdb:(cfg.tmdb||'').trim(),pic:(cfg.pic||'').trim(),picOn:!!cfg.picOn,cols:+(cfg.cols||6),dfmt:cfg.dfmt||'dmy',
   mdb:(cfg.mdb||'').trim(),sub:(cfg.sub||'').trim(),wz:(cfg.wz||'').trim(),region:cfg.region||'',lang:LSAVED,trLang:trLang(),sugg:sgMode(),theme:cfg.theme||'def',cust:cfg.cust||{},ml:mlCfg()});
 const settingsDirty=()=>JSON.stringify(settingsVals())!==JSON.stringify(curVals());
+/* ============================================================
+   28. IMPOSTAZIONI: SALVATAGGIO
+   Lettura dei campi e salvataggio di cfg
+   ============================================================ */
 function saveSettings(){
   const keepT=cfg.theme,keepC=cfg.cust,keepX={hdr:cfg.hdr,stG:cfg.stG,stA:cfg.stA,stP:cfg.stP,mv:cfg.mv,xrow:cfg.xrow,up:cfg.up,tl:cfg.tl,mdl:cfg.mdl,mdlu:cfg.mdlu,vsrc:cfg.vsrc,shD:cfg.shD,shM:cfg.shM,bd:cfg.bd,lm:cfg.lm,lsz:cfg.lsz,ln:cfg.ln,lfh:cfg.lfh,lfp:cfg.lfp,lr:cfg.lr,lbg:cfg.lbg,hh:cfg.hh,hhl:cfg.hhl,hl:cfg.hl,hat:cfg.hat,scs:cfg.scs,ssb:cfg.ssb,hord:cfg.hord,hon:cfg.hon,hpc:cfg.hpc,mdup:cfg.mdup,mdo:cfg.mdo};
   const oldMode=sgMode(),oldPic=(cfg.pic||'').trim();
@@ -5321,6 +5534,10 @@ function saveSettings(){
   if(cur&&oldMode!==sgMode()){if($('#detail').classList.contains('on'))loadSugg(cur);renderSugg()}
   if(cur&&$('#detail').classList.contains('on'))renderDetail();
 }
+/* ============================================================
+   29. STATISTICHE
+   Calcolo e 9 grafici a fisarmonica
+   ============================================================ */
 function fmtT(m){
   const d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60,p=[];
   if(d)p.push(d+'d');if(h)p.push(h+'h');if(mm||!p.length)p.push(mm+'m');
@@ -5343,7 +5560,7 @@ function calcStats(){
   });
   return r;
 }
-/* ===== Statistiche: 9 grafici a fisarmonica ===== */
+/* grafici delle statistiche */
 const SG=['time','gen','vot','todo','year','net','lst','cmp','rec'];
 const sgS={};
 const sgSaveH=v=>{try{LS.setItem('sgh',String(v))}catch(e){}};
@@ -5610,7 +5827,10 @@ $('#bSet').onclick=()=>{
   openLayer('settings');
   $('#settings .body').scrollTop=0;
 };
-/* ---- sottotitoli: SubSource + Wyzie ---- */
+/* ============================================================
+   30. SOTTOTITOLI
+   SubSource e Wyzie: ricerca e scarico
+   ============================================================ */
 const SB_L=[['it','italian'],['en','english'],['ko','korean'],['es','spanish'],['fr','french'],['de','german'],['pt','portuguese'],['ja','japanese'],['zh','chinese'],['ar','arabic'],['ru','russian'],['tr','turkish'],['id','indonesian'],['th','thai'],['vi','vietnamese'],['hi','hindi'],['nl','dutch'],['pl','polish'],['ro','romanian'],['el','greek'],['he','hebrew'],['sv','swedish']];
 let sbSrc='',sbTok=0,sbS=null,sbSsList=[],ssList=[];const sbCache=new Map();
 const sbLn=c=>{try{return new Intl.DisplayNames([LANG],{type:'language'}).of(c)||c}catch(e){return c}};
@@ -5820,6 +6040,10 @@ $('#sbSea').onchange=()=>{
 $('#sbEp').onchange=()=>{sbTok++;$('#sbList').innerHTML='';sbMsg('');$('#sbGo').disabled=false};
 
 const SEC_SAVE=['pgLang','pgTheme','pgInteg'];
+/* ============================================================
+   31. IMPOSTAZIONI: SCHERMATE
+   Voci di Impostazioni, lingua, scarico liste, sezioni
+   ============================================================ */
 function mkSeg(el){
   const bs=[...el.querySelectorAll('button')];
   Object.defineProperty(el,'value',{get:()=>el.dataset.v,set:v=>{el.dataset.v=String(v);bs.forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)))}});
@@ -5932,6 +6156,29 @@ $('#stClose').onclick=()=>closeLayer(stack.includes('sec')?'sec':'settings');
 $('#stSave').onclick=()=>{saveSettings();closeLayer('sec')};
 $('#dHome').onclick=goHome;
 $('#aHome').onclick=goHome;
+/* dalla filmografia alla riga aperta dell'attore nella pagina Attori */
+function arGoRow(a){
+  const e=archGet(a.id,akOf(a));if(!e)return;
+  const k=ekey(e),sc=()=>$('#arScroll');
+  const show=()=>{
+    arOpen.add(k);
+    if(arK!==arKind(e)){arK=arKind(e);try{LS.setItem('ark',arK)}catch(x){}}
+    if(!arList().includes(e)){arG='all';arC='all';try{LS.setItem('arg','all');LS.setItem('arc','all')}catch(x){}}
+    paintArch(true);
+    setTimeout(()=>{
+      const r=document.querySelector('#arBody .arw[data-k="'+k+'"]');if(!r)return;
+      const s0=sc();s0.scrollTop=Math.max(0,r.getBoundingClientRect().top-s0.getBoundingClientRect().top+s0.scrollTop-70);
+    },80);
+  };
+  if(stack.includes('arch')){
+    let n=0;const step=()=>{
+      if(stack[stack.length-1]==='arch'){show();return}
+      if(++n>25)return;
+      history.back();setTimeout(step,90);
+    };step();
+  }else{openArch();show()}
+}
+$('#aArch').onclick=()=>{if(armOn())armClose();if(astack.length)arGoRow(astack[astack.length-1].a)};
 $('#aView').onclick=()=>{avw=avw==='list'?'grid':'list';try{LS.setItem('avw',avw)}catch(e){}if(astack.length)renderActor(astack[astack.length-1].a)};
 $('#dTrP').onclick=async()=>{
   const s=cur,k='p'+ty(s)+s.id+'@'+trLang(),b=$('#dTrP');
@@ -5944,7 +6191,10 @@ $('#dTrP').onclick=async()=>{
   trOn.add(k);
   if(cur===s)renderDetail();
 };
-/* ---------- profili ---------- */
+/* ============================================================
+   32. PROFILI
+   Fino a 4 profili, cambio rapido, backup
+   ============================================================ */
 const PFK=['serie','sh','sort','cat','views','vw','mvw','avw','arch'];
 const PF_SH=['tmdb','mdb','sub','wz','pic','picOn','lang','trLang','mdlu'];
 const PF_COL=['#76CA92','#76A2CA','#CA7687','#CAB476','#9776CA','#E5484D','#1b92e4','#8a8a99'];
@@ -6147,7 +6397,10 @@ $('#impf').onchange=async e=>{
     render();toast(t('imported'));
   }catch(_){toast(t('bad_file'))}
 };
-/* ---------- aggiornamenti ---------- */
+/* ============================================================
+   33. AGGIORNAMENTI DELL APP
+   Controllo versione GitHub e banner di aggiornamento
+   ============================================================ */
 const LY3={"lyt_sz": ["Dimensione locandine", "Poster size", "Tamaño de los pósters", "Taille des affiches", "Postergröße", "Tamanho dos pôsteres", "पोस्टर का आकार", "포스터 크기", "Ukuran poster", "Poster boyutu", "Размер постеров", "ポスターのサイズ"], "lyd_sz": ["Dimensione locandine che appaiono in home", "Size of the posters shown on the home screen", "Tamaño de los pósters que aparecen en el inicio", "Taille des affiches affichées sur l'accueil", "Größe der Poster auf dem Startbildschirm", "Tamanho dos pôsteres que aparecem no início", "होम में दिखने वाले पोस्टर का आकार", "홈에 표시되는 포스터 크기", "Ukuran poster yang tampil di beranda", "Ana ekranda görünen posterlerin boyutu", "Размер постеров на главном экране", "ホームに表示されるポスターのサイズ"], "lyt_fix": ["Intestazione fissa", "Fixed header", "Encabezado fijo", "En-tête fixe", "Feste Kopfzeile", "Cabeçalho fixo", "स्थिर हेडर", "고정 헤더", "Header tetap", "Sabit üst bilgi", "Закреплённая шапка", "固定ヘッダー"], "lyd_fix": ["Sfondo e profilo bloccati in alto in home, Serie e Film", "Background and profile pinned at the top of Home, Series and Movies", "Fondo y perfil fijos arriba en Inicio, Series y Películas", "Fond et profil fixés en haut de l'accueil, Séries et Films", "Hintergrund und Profil oben fixiert in Start, Serien und Filmen", "Fundo e perfil fixos no topo do Início, Séries e Filmes", "होम, सीरीज़ और फ़िल्मों में बैकग्राउंड और प्रोफ़ाइल ऊपर स्थिर", "홈, 시리즈, 영화 상단에 배경과 프로필 고정", "Latar dan profil terkunci di atas pada Beranda, Serial, dan Film", "Ana ekran, Diziler ve Filmlerde arka plan ve profil üstte sabit", "Фон и профиль закреплены сверху на главной, в сериалах и фильмах", "ホーム、シリーズ、映画の上部に背景とプロフィールを固定"], "lyt_mdb": ["MDBList", "MDBList", "MDBList", "MDBList", "MDBList", "MDBList", "MDBList", "MDBList", "MDBList", "MDBList", "MDBList", "MDBList"], "lyd_mdb": ["Scegli quali liste MDBList mostrare in home", "Choose which MDBList lists to show on the home screen", "Elige qué listas de MDBList mostrar en el inicio", "Choisissez les listes MDBList à afficher sur l'accueil", "Wähle, welche MDBList-Listen auf dem Startbildschirm erscheinen", "Escolha quais listas do MDBList mostrar no início", "होम में कौन-सी MDBList सूचियाँ दिखानी हैं, चुनें", "홈에 표시할 MDBList 목록을 선택", "Pilih daftar MDBList yang tampil di beranda", "Ana ekranda gösterilecek MDBList listelerini seçin", "Выберите, какие списки MDBList показывать на главной", "ホームに表示するMDBListのリストを選択"], "lyt_bg": ["Landscape", "Landscape", "Landscape", "Landscape", "Landscape", "Landscape", "Landscape", "Landscape", "Landscape", "Landscape", "Landscape", "Landscape"], "lyd_bg": ["Sfondi di home, Serie e Film", "Backdrops for Home, Series and Movies", "Fondos de Inicio, Series y Películas", "Arrière-plans de l'accueil, des Séries et des Films", "Hintergründe für Start, Serien und Filme", "Fundos do Início, Séries e Filmes", "होम, सीरीज़ और फ़िल्मों के बैकग्राउंड", "홈, 시리즈, 영화 배경", "Latar untuk Beranda, Serial, dan Film", "Ana ekran, Diziler ve Filmler için arka planlar", "Фоны для главной, сериалов и фильмов", "ホーム、シリーズ、映画の背景"], "cd_bg": ["Colore di fondo dell'app", "Background color of the app", "Color de fondo de la app", "Couleur de fond de l'application", "Hintergrundfarbe der App", "Cor de fundo do app", "ऐप का बैकग्राउंड रंग", "앱 배경색", "Warna latar aplikasi", "Uygulamanın arka plan rengi", "Цвет фона приложения", "アプリの背景色"], "cd_acc": ["Colore di selezioni, link e tasti in evidenza", "Color of selections, links and highlighted buttons", "Color de selecciones, enlaces y botones destacados", "Couleur des sélections, liens et boutons mis en avant", "Farbe für Auswahl, Links und hervorgehobene Tasten", "Cor de seleções, links e botões em destaque", "चयन, लिंक और हाइलाइट बटनों का रंग", "선택, 링크, 강조 버튼의 색상", "Warna pilihan, tautan, dan tombol sorotan", "Seçimlerin, bağlantıların ve vurgulu düğmelerin rengi", "Цвет выбора, ссылок и выделенных кнопок", "選択、リンク、強調ボタンの色"], "cd_tl": ["Colore dei tasti delle liste TMDB. Vale solo per il layout classico", "Color of the TMDB list buttons. Classic layout only", "Color de los botones de las listas TMDB. Solo en el diseño clásico", "Couleur des boutons des listes TMDB. Uniquement pour la disposition classique", "Farbe der TMDB-Listen-Tasten. Gilt nur für das klassische Layout", "Cor dos botões das listas TMDB. Vale só para o layout clássico", "TMDB सूची बटनों का रंग। केवल क्लासिक लेआउट के लिए", "TMDB 목록 버튼 색상. 클래식 레이아웃에만 적용", "Warna tombol daftar TMDB. Hanya untuk tata letak klasik", "TMDB liste düğmelerinin rengi. Yalnızca klasik düzende geçerli", "Цвет кнопок списков TMDB. Только для классического макета", "TMDBリストボタンの色。クラシックレイアウトのみ"], "cd_mdb": ["Colore dei tasti delle liste MDB. Vale solo per il layout classico", "Color of the MDB list buttons. Classic layout only", "Color de los botones de las listas MDB. Solo en el diseño clásico", "Couleur des boutons des listes MDB. Uniquement pour la disposition classique", "Farbe der MDB-Listen-Tasten. Gilt nur für das klassische Layout", "Cor dos botões das listas MDB. Vale só para o layout clássico", "MDB सूची बटनों का रंग। केवल क्लासिक लेआउट के लिए", "MDB 목록 버튼 색상. 클래식 레이아웃에만 적용", "Warna tombol daftar MDB. Hanya untuk tata letak klasik", "MDB liste düğmelerinin rengi. Yalnızca klasik düzende geçerli", "Цвет кнопок списков MDB. Только для классического макета", "MDBリストボタンの色。クラシックレイアウトのみ"], "cd_text": ["Colore dei testi. Automatico lo sceglie in base allo sfondo", "Text color. Auto picks it based on the background", "Color del texto. Automático lo elige según el fondo", "Couleur du texte. Auto la choisit selon le fond", "Textfarbe. Automatisch richtet sich nach dem Hintergrund", "Cor do texto. Automático escolhe conforme o fundo", "टेक्स्ट का रंग। ऑटो बैकग्राउंड के अनुसार चुनता है", "글자 색상. 자동은 배경에 맞춰 선택", "Warna teks. Otomatis menyesuaikan latar", "Metin rengi. Otomatik, arka plana göre seçer", "Цвет текста. Авто подбирается по фону", "文字色。自動は背景に合わせて選択"]};
 ['it','en','es','fr','de','pt','hi','ko','id','tr','ru','ja'].forEach((l,i)=>{if(I18N[l])Object.keys(LY3).forEach(k=>I18N[l][k]=LY3[k][i])});
 const DL5={"z_set_po": ["Imposta come locandina", "Set as poster", "Establecer como póster", "Définir comme affiche", "Als Poster festlegen", "Definir como pôster", "पोस्टर के रूप में सेट करें", "포스터로 설정", "Jadikan poster", "Poster olarak ayarla", "Сделать постером", "ポスターに設定"], "z_set_bg": ["Imposta come sfondo", "Set as background", "Establecer como fondo", "Définir comme arrière-plan", "Als Hintergrund festlegen", "Definir como plano de fundo", "बैकग्राउंड के रूप में सेट करें", "배경으로 설정", "Jadikan latar", "Arka plan olarak ayarla", "Сделать фоном", "背景に設定"], "z_dl": ["Scarica", "Download", "Descargar", "Télécharger", "Herunterladen", "Baixar", "डाउनलोड करें", "다운로드", "Unduh", "İndir", "Скачать", "ダウンロード"], "dl_t": ["Scarica liste", "Download lists", "Descargar listas", "Télécharger les listes", "Listen herunterladen", "Baixar listas", "सूचियाँ डाउनलोड करें", "목록 다운로드", "Unduh daftar", "Listeleri indir", "Скачать списки", "リストをダウンロード"], "dl_s": ["Salva le liste in .txt (non è un backup)", "Save your lists as .txt (not a backup)", "Guarda tus listas en .txt (no es una copia de seguridad)", "Enregistrez vos listes en .txt (ce n'est pas une sauvegarde)", "Speichere deine Listen als .txt (kein Backup)", "Salve suas listas em .txt (não é um backup)", "अपनी सूचियाँ .txt में सहेजें (यह बैकअप नहीं है)", "목록을 .txt로 저장합니다 (백업이 아닙니다)", "Simpan daftar sebagai .txt (bukan cadangan)", "Listeleri .txt olarak kaydet (yedek değildir)", "Сохраните списки в .txt (это не резервная копия)", "リストを.txtで保存します（バックアップではありません）"], "dl_none": ["Scegli almeno una lista", "Choose at least one list", "Elige al menos una lista", "Choisissez au moins une liste", "Wähle mindestens eine Liste", "Escolha pelo menos uma lista", "कम से कम एक सूची चुनें", "목록을 하나 이상 선택하세요", "Pilih minimal satu daftar", "En az bir liste seçin", "Выберите хотя бы один список", "リストを1つ以上選んでください"]};
@@ -6236,7 +6489,10 @@ setTimeout(()=>{let last=0;try{last=+localStorage.getItem('updt')||0}catch(e){}
   try{localStorage.setItem('updt',String(Date.now()))}catch(e){}
   upCheck(false)},3500);
 
-/* ---------- aggiornamento automatico (voti e dettagli), al massimo una volta a settimana ---------- */
+/* ============================================================
+   34. AGGIORNAMENTO AUTOMATICO DEI DATI
+   Voti e dettagli, al massimo una volta a settimana
+   ============================================================ */
 async function autoRefresh(force){
   if(autoRefresh.run||(!force&&navigator.webdriver))return;
   let last=0;try{last=+LS.getItem('arf')||0}catch(e){}
@@ -6271,9 +6527,11 @@ async function autoRefresh(force){
 setTimeout(autoRefresh,4000);
 
 
-/* ---------- layout moderno (1.2.0) ---------- */
+/* ============================================================
+   35. LAYOUT MODERNO
+   Barra in basso, home, pagina Liste, sfondi, Impostazioni > Layout
+   ============================================================ */
 const lyOn=()=>cfg.lm==='m';
-const lyN=()=>Math.max(6,Math.min(60,+cfg.ln||18));
 const LYD={tv:{l:['guardando','vedere'],o:'r'},movie:{l:['vedere','visti'],o:'r'},tl:{l:['up','ts_p','tm_p'],o:'x'},mdb:{on:true,l:null,o:'x'}};
 const lyR=k=>Object.assign({},LYD[k],(cfg.lr&&cfg.lr[k])||{});
 const lySetR=(k,o)=>{cfg.lr=Object.assign({},cfg.lr||{});cfg.lr[k]=Object.assign(lyR(k),o);saveCfg()};
@@ -6309,23 +6567,6 @@ const LYI={
  abbandonate:'<path d="M6 6l12 12M18 6L6 18"/>',
  indeciso:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 115 .8c0 1.6-2.5 2-2.5 3.7"/><path d="M12 17.5v.1"/>'};
 const lySvg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(LYI[k]||'')+'</svg>';
-const LYCH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
-const LYCL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
-function lyRowEl(title,more){
-  const sec=document.createElement('div');sec.className='lysec';
-  const h=document.createElement('div');h.className='lyh';
-  const b=document.createElement('b');b.textContent=title;
-  const a=document.createElement('i');a.innerHTML=LYCH;
-  const ln=document.createElement('span');ln.style.cssText='display:flex;align-items:center;cursor:pointer';ln.onclick=more;ln.append(b,a);
-  const sp=document.createElement('span');sp.className='sp2';
-  const ar=document.createElement('span');ar.className='ar';
-  const row=document.createElement('div');row.className='lyrow';
-  const mv=d=>()=>{const c=row.querySelector('.lyc');if(!c)return;row.scrollBy({left:d*10*(c.offsetWidth+10),behavior:'smooth'})};
-  const L=document.createElement('button');L.innerHTML=LYCL;L.onclick=mv(-1);
-  const R=document.createElement('button');R.innerHTML=LYCH;R.onclick=mv(1);
-  ar.append(L,R);h.append(ln,sp,ar);
-  sec.append(h,row);return {sec,row};
-}
 function lyPoster(x){
   const d=document.createElement('div');d.className='lyc';
   const c=document.createElement('div');c.className='c';
@@ -6335,20 +6576,6 @@ function lyPoster(x){
   if(x.y){const y=document.createElement('div');y.className='lyy';y.textContent=x.y;d.appendChild(y)}
   d.onclick=()=>openItem(x.t,x.id,x.n,x.y,'');
   return d;
-}
-function lyFill(row,items,msg){
-  row.innerHTML='';
-  if(!items.length){const m=document.createElement('div');m.className='msg';m.textContent=msg||t('ly_empty');row.appendChild(m);return}
-  items.forEach(x=>row.appendChild(lyPoster(x)));
-}
-function lyDbItems(c){
-  const r=lyR(c);let a=db.filter(s=>ty(s)===c&&(r.l||[]).includes(s.list));
-  const o=r.o;
-  if(o==='az')a.sort(cmpName);else if(o==='za')a.sort((x,y)=>cmpName(y,x));
-  else if(o==='new')a=dateSort(a,true);else if(o==='old')a=dateSort(a,false);
-  else if(o==='vote')a.sort((x,y)=>voteOf(y)-voteOf(x)||cmpName(x,y));
-  else a=lyShuf(a,c==='tv'?11:12);
-  return a.slice(0,lyN()).map(s=>({t:c,id:s.id,n:s.name,y:s.year||'',g:s.genres||[]}));
 }
 async function lyUp(noMdl){
   const ko=sgMode()==='ko',today=todayISO();
@@ -6379,26 +6606,6 @@ async function lyTlOne(key,hero){
   }
   lyMem[mk]={t:Date.now(),v};return v;
 }
-async function lyTlItems(){
-  const r=lyR('tl'),keys=(r.l||[]).filter(k=>k==='up'||TL.some(x=>x.k===k));
-  if(!keys.length)return [];
-  const per=Math.ceil(lyN()/keys.length);
-  const res=await Promise.all(keys.map(k=>lyTlOne(k).catch(()=>[])));
-  const seen=new Set(),out=[];
-  res.forEach(a=>a.slice(0,per).forEach(x=>{const q=x.t+x.id;if(!seen.has(q)){seen.add(q);out.push(x)}}));
-  return r.o==='r'?lyShuf(out,13):out;
-}
-async function lyMdbItems(){
-  const r=lyR('mdb'),L=mlCfg();
-  const idx=(r.l||L.map((_,i)=>i)).filter(i=>L[i]&&L[i].u);
-  if(!idx.length)return [];
-  const per=Math.ceil(lyN()/idx.length);
-  const res=await Promise.all(idx.map(i=>mlFirst(mlPath(L[i].u)).catch(()=>[])));
-  const seen=new Set(),out=[];
-  res.forEach(a=>a.slice(0,per).forEach(x=>{const q=x.t+x.id;if(!seen.has(q)){seen.add(q);out.push(x)}}));
-  return r.o==='r'?lyShuf(out,14):out;
-}
-let hubTok=0;
 const LYBS={tmdb:['<defs><linearGradient id="lbg" x1="0" x2="1"><stop offset="0" stop-color="#90cea1"/><stop offset="1" stop-color="#01b4e4"/></linearGradient></defs><rect width="34" height="13" rx="4.2" fill="url(#lbg)"/>','#0d253f','TMDB'],
  nf:['<rect width="52" height="13" rx="4.2" fill="#E50914"/>','#ffffff','NETFLIX',7.4,52],
  pv:['<rect width="52" height="13" rx="4.2" fill="#00A8E1"/>','#ffffff','prime video',6.6,52],
@@ -6442,6 +6649,10 @@ function lySection(badge,title,more,loader,opt){
   return sec;
 }
 /* sfondo hero */
+/* ============================================================
+   36. HERO (CAROSELLI)
+   Caroselli hero di Home, Liste, Attori; scorrimento automatico
+   ============================================================ */
 function heroShuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const heroBoxes=[];
 function heroBuild(box,items){
@@ -6470,11 +6681,12 @@ setInterval(()=>{
     const tr=b._tr;if(!tr||b._n<2||!b.offsetParent)return;
     if(b.id==='mhHero'&&stack.length)return;
     if(Date.now()-(b._tt||0)<9000)return;
+    {const per=b.id==='arHeroBox'?8000:5500,now=Date.now();if(!b._la){b._la=now;return}if(now-b._la<per-300)return;b._la=now}
     const r=b.getBoundingClientRect();if(r.bottom<40||r.top>innerHeight)return;
     const w=tr.clientWidth,i=Math.round(tr.scrollLeft/w),n=(i+1)%b._n;
     tr.scrollTo({left:n*w,behavior:n?'smooth':'auto'});
   });
-},5500);
+},1000);
 const plKey=k=>{const m=/^pl:([a-z]{2}):(tv|movie)$/.exec(k);return m&&HPL.some(x=>x[0]===m[1])?m:null};
 const heroKeys=()=>(Array.isArray(cfg.hhl)?cfg.hhl:['up','ts_p']).filter(k=>k==='up'||TL.some(x=>x.k===k)||plKey(k)).slice(0,2);
 let heroTok=0,heroKeyHome='';
@@ -6800,20 +7012,6 @@ function lySeg(opts,val,fn){
   return d;
 }
 function lyCard(title){const c=document.createElement('div');c.className='cd';if(title){const h=document.createElement('h5');h.textContent=title;c.appendChild(h)}return c}
-function lyOrd(c,k,full){
-  const r=lyR(k);
-  const sel=document.createElement('select');sel.className='lyo';
-  const o=full?[['r','ly_o_r'],['az','ly_o_az'],['za','ly_o_za'],['new','ly_o_new'],['old','ly_o_old'],['vote','ly_o_vote']]:[['x','ly_o_x'],['r','ly_o_r']];
-  o.forEach(([v,l])=>{const e=document.createElement('option');e.value=v;e.textContent=t(l);sel.appendChild(e)});
-  sel.value=r.o;sel.onchange=()=>{lySetR(k,{o:sel.value});if(lyOn())paintHub()};
-  const h=document.createElement('p');h.textContent=t('ly_ord');h.style.margin='14px 0 0';
-  c.append(h,sel);
-}
-function lyToggleList(k,key,on){
-  const r=lyR(k);let l=(r.l||[]).slice();
-  if(on){if(!l.includes(key))l.push(key)}else l=l.filter(x=>x!==key);
-  lySetR(k,{l});if(lyOn())paintHub();
-}
 function lyAcc(title,desc,fill,key){
   const c=document.createElement('div');c.className='cd';if(key)c.dataset.k=key;
   const h=document.createElement('button');h.className='acch';
@@ -6823,6 +7021,10 @@ function lyAcc(title,desc,fill,key){
   h.onclick=()=>c.classList.toggle('open');
   c.append(h,body);return c;
 }
+/* ============================================================
+   37. IMPOSTAZIONI: LAYOUT
+   Schermata Layout (moderno e classico)
+   ============================================================ */
 function buildLay(){
   const B=$('#layBox');B.innerHTML='';
   const top=lyCard();
