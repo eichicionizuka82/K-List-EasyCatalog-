@@ -788,7 +788,7 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   #apkOk{background:var(--acc);color:var(--onacc);font-weight:700}
   .arsort{height:40px;padding:0 14px;font-size:15px;border:1px solid var(--line);background:transparent;border-radius:999px;color:var(--sub);white-space:nowrap}
   #arClose{height:40px;min-width:44px;padding:0 14px;border:1px solid var(--line);background:transparent;border-radius:999px;color:var(--sub);font-size:18px}
-  #arHero{position:relative;height:calc(260px + env(safe-area-inset-top));margin:0 -12px;background:linear-gradient(135deg,var(--p2),var(--panel))}
+  #arHero{position:relative;height:calc(304px + env(safe-area-inset-top));margin:0 -12px;background:linear-gradient(135deg,var(--p2),var(--panel))}
   #arHero.nh{height:calc(96px + env(safe-area-inset-top))}
   #arHeroBox{position:absolute;inset:0}
   #arHero.nh #arHeroBox{display:none}
@@ -806,9 +806,12 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   #arTabs button i{font-style:normal;font-size:11px}
   #arMenu .gl{display:inline-block;width:18px;text-align:center;font-size:17px;font-weight:700}
   .hs{overflow:hidden}
-  #arHero::after{background:linear-gradient(transparent 52%,rgba(8,9,14,.55) 70%,rgba(8,9,14,.9) 100%)}
-  .hs .pmr{position:absolute;inset:0;margin:0}
-  #arHeroBox .hdots{bottom:11px}
+  #arHero::after,#arHeroBox.shero::after{background:none}
+  #arHero{background:none}#arHeroBox.shero{background:none}
+  #arHero.nh{background:linear-gradient(135deg,var(--p2),var(--panel))}
+  .hs .pmr{position:absolute;inset:0;margin:0;padding-bottom:62px;box-sizing:border-box}
+
+  #arHeroBox .hdots{bottom:12px}
   .mrl{flex:1;min-height:0;display:flex}
   .mrv{flex:1;min-width:0;overflow:hidden;height:100%}
   .mrw{display:flex;width:max-content;height:100%}
@@ -819,15 +822,15 @@ html[data-bd="0"] .vc.mdlv::after,html[data-bd="0"] .vc.imv::after,html[data-bd=
   @keyframes mrL{to{transform:translate3d(-50%,0,0)}}
   @keyframes mrR{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
   .pmr{display:flex;flex-direction:column;gap:4px;overflow:hidden}
-  .mrl>.ahp{margin:0 0 0 4px!important}
+  .mrl>.ahp{margin:0 4px 0 4px!important}
   .mpo,.pmr .ahp{flex:none;height:100%;aspect-ratio:2/3;margin-right:4px;border-radius:4px;overflow:hidden;background:var(--panel);cursor:pointer}
   .mpo img,.ahp img{width:100%;height:100%;object-fit:cover;display:block}
   .mpo img{opacity:0;transition:opacity .35s}
   .mpo img.ld{opacity:1}
   .pmr .ahp{border:2px solid rgba(255,255,255,.7);box-sizing:border-box;box-shadow:0 0 14px #000a;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;background:var(--p2)}
   @media(prefers-reduced-motion:reduce){.mrw{animation:none!important}}
-  .ahin{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;z-index:2;pointer-events:none}
-  .ahin b{pointer-events:auto;cursor:pointer;padding:0 22px;font-size:22px;line-height:1.2;text-align:center;color:#fff;text-shadow:0 2px 12px #000c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ahin{position:absolute;left:0;right:0;bottom:25px;display:flex;justify-content:center;z-index:2;pointer-events:none}
+  .ahin b{pointer-events:auto;cursor:pointer;padding:0 22px;font-size:22px;line-height:1.2;text-align:center;color:#fff;text-shadow:0 2px 12px #000c;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
   #arMenu{position:absolute;z-index:40;min-width:0;width:max-content;max-width:calc(100% - 16px)}
   #arMenu button{gap:12px;padding:12px 14px}
   #arMenu button.rmv{color:#ff6b6b;background:none}
@@ -1486,7 +1489,7 @@ function t(k,...a){
   return s;
 }
 
-const APP_VERSION='1.2.9';
+const APP_VERSION='1.2.10';
 const REPO='eichicionizuka82/K-List-EasyCatalog-';
 const tl=(...a)=>t(...a);
 function refreshNames(){
@@ -4149,6 +4152,7 @@ function arMosaic(it0,mkPh,eager){
   const unit=one?175:89;
   rows.forEach((r,i)=>{
     const rl=document.createElement('div');rl.className='mrl';
+    const mid=(i===rows.length-1);
     const rv=document.createElement('div');rv.className='mrv';
     const row=document.createElement('div');row.className='mrw';
     const mk=x=>{const c=document.createElement('div');c.className='mpo';const im=document.createElement('img');im.alt='';im.decoding='async';if(!eager)im.loading='lazy';
@@ -4159,9 +4163,11 @@ function arMosaic(it0,mkPh,eager){
       const reps=Math.max(1,Math.ceil(480/(r.length*unit)));
       for(let k=0;k<reps*2;k++)r.forEach(x=>row.appendChild(mk(x)));
       row.classList.add('go');if(i===0)row.classList.add('rev');
-      row.style.setProperty('--d',Math.round(r.length*reps*unit*0.065)+'s');
+      row.style.setProperty('--d',Math.round(r.length*reps*unit*0.052)+'s');
     }
-    rv.appendChild(row);rl.appendChild(rv);if(i===0)rl.appendChild(mkPh());mr.appendChild(rl);
+    if(mid&&!one){rl.appendChild(mkPh());rl.appendChild(rv);rv.appendChild(row)}
+    else{rv.appendChild(row);rl.appendChild(rv)}
+    mr.appendChild(rl);
   });
   return mr;
 }
