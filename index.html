@@ -1489,7 +1489,7 @@ function t(k,...a){
   return s;
 }
 
-const APP_VERSION='1.2.10';
+const APP_VERSION='1.2.11';
 const REPO='eichicionizuka82/K-List-EasyCatalog-';
 const tl=(...a)=>t(...a);
 function refreshNames(){
@@ -2934,27 +2934,59 @@ function mdFind(s,o,crew){
   const mp=parts(o.c);if(!mp.length)return null;
   return (s.cast||[]).find(a=>{const ap=parts(a.c);return ap.some(z=>mp.some(y=>y===z||mdLev(y,z)<=Math.max(1,Math.floor(Math.max(y.length,z.length)*.12))))})||null;
 }
+/* abbinamento MyDramaList -> TMDB: ricordato per persona, varianti del nome, controllo incrociato sui titoli */
+function mdRemember(o,r){if(!o.pid||!r||!r.id)return;mdp[o.pid]={id:r.id,n:r.name||r.n||o.n,p:r.profile_path||r.p||''};try{LS.setItem('mdp',JSON.stringify(mdp))}catch(e){}}
+function mdNameQs(n){
+  const b=String(n||'').trim(),w=b.split(/\s+/).filter(Boolean),q=[b,b.replace(/ae/gi,'e'),b.replace(/eo/gi,'u').replace(/yeo/gi,'yo'),b.replace(/[\s-]+/g,'')];
+  if(w.length===3)q.push(w[0]+' '+w[1]+'-'+w[2].toLowerCase());
+  if(w.length===2)q.push(w[0]+'-'+w[1].toLowerCase());
+  return [...new Set(q.filter(Boolean))];
+}
+async function tmdbR(path,params){try{return await tmdb(path,params)}catch(e){if(e&&e.fatal)throw e;await new Promise(r=>setTimeout(r,500));return await tmdb(path,params)}}
+async function mdSearchPerson(n,extra){
+  const seen=new Set(),jr=[];
+  for(const q of mdNameQs(n).concat(extra?[extra]:[])){
+    try{const jj=await tmdbR('/search/person',{query:q,language:'en-US'});(jj.results||[]).forEach(x=>{if(!seen.has(x.id)){seen.add(x.id);jr.push(x)}})}catch(e){if(e&&e.fatal)break}
+    if(jr.some(x=>mdSame(x.name,n)))break;
+  }
+  return jr;
+}
+function mdTitleSame(a,b){if(!a||!b)return false;if(a===b)return true;const n=Math.max(a.length,b.length);return n>=6&&mdLev(a,b)<=Math.floor(n*.12)}
+/* confronto filmografia MyDramaList (works) con quella di ogni candidato TMDB */
+async function mdCross(W,cands,exact){
+  const mw=[];Object.keys(W||{}).forEach(sec=>(W[sec]||[]).forEach(f=>{if(f&&f.title)mw.push({t:mdBaseT(f.title),y:+(f.year)||0})}));
+  if(!mw.length||!cands.length)return null;
+  const res=[];
+  for(const r of cands.slice(0,5)){
+    let cc;try{cc=await tmdbR('/person/'+r.id+'/combined_credits',{language:'en-US'})}catch(e){if(e&&e.fatal)return null;continue}
+    const cr=(cc.cast||[]).concat(cc.crew||[]).map(z=>({a:mdBaseT(z.name||z.title),b:mdBaseT(z.original_name||z.original_title),y:+(z.first_air_date||z.release_date||'').slice(0,4)||0}));
+    let n=0;
+    mw.forEach(m=>{if(cr.some(z=>(mdTitleSame(m.t,z.a)||mdTitleSame(m.t,z.b))&&(!m.y||!z.y||Math.abs(m.y-z.y)<=1)))n++});
+    res.push({r,n});
+  }
+  res.sort((a,b)=>b.n-a.n);
+  const b=res[0];if(!b)return null;
+  if(res[1]&&res[1].n===b.n&&b.n>0)return null;
+  if(b.n>=2)return b.r;
+  if(b.n===1&&mw.length<=2&&cands.length===1&&exact)return b.r;
+  return null;
+}
 async function mdOpen(s,o,crew){
+  const m=crew?'crew':'act';
   const tm=mdFind(s,o,crew);
-  if(tm&&tm.id){openActor({id:tm.id,n:tm.n,p:tm.p||'',m:crew?'crew':'act'});return}
+  if(tm&&tm.id){mdRemember(o,tm);openActor({id:tm.id,n:tm.n,p:tm.p||'',m});return}
+  const c0=o.pid&&mdp[o.pid];
+  if(c0&&c0.id){openActor({id:c0.id,n:c0.n||o.n,p:c0.p||'',m});return}
   try{
-    /* TMDB spesso scrive i nomi coreani in modo diverso (Baek/Bek, Hyeon/Hyun): si prova anche qualche variante */
-    const qs=[...new Set([o.n,o.n.replace(/ae/gi,'e'),o.n.replace(/eo/gi,'u').replace(/yeo/gi,'yo')])];
-    const seenP=new Set(),jr=[];
-    for(const q of qs){
-      const jj=await tmdb('/search/person',{query:q,language:'en-US'});
-      (jj.results||[]).forEach(x=>{if(!seenP.has(x.id)){seenP.add(x.id);jr.push(x)}});
-      if(jr.some(x=>mdSame(x.name,o.n)))break;
-    }
-    const j={results:jr};
-    const cands=(j.results||[]).filter(x=>mdSame(x.name,o.n)).sort((a,b)=>(b.popularity||0)-(a.popularity||0)).slice(0,3);
+    const jr=await mdSearchPerson(o.n,o.nn);
+    const cands=jr.filter(x=>mdSame(x.name,o.n)).sort((a,b)=>(b.popularity||0)-(a.popularity||0)).slice(0,3);
     /* più persone con lo stesso nome: si accetta solo chi ha davvero lavorato in questo titolo */
     let alt=null,altN=0;
     for(const r of cands){
       let ok=cands.length===1&&!o.pid;
       if(!ok){
         try{
-          const cc=await tmdb('/person/'+r.id+'/combined_credits',{language:'en-US'});
+          const cc=await tmdbR('/person/'+r.id+'/combined_credits',{language:'en-US'});
           const all=(cc.cast||[]).concat(cc.crew||[]);
           ok=all.some(z=>z.id===s.id&&(z.media_type||'tv')===ty(s));
           /* TMDB può non avere questo titolo nei crediti: ripiego sulla persona con più titoli coreani */
@@ -2962,10 +2994,20 @@ async function mdOpen(s,o,crew){
           if(!ok&&kn>altN){altN=kn;alt=r}
         }catch(e){}
       }
-      if(ok){openActor({id:r.id,n:r.name||o.n,p:r.profile_path||'',m:crew?'crew':'act'});return}
+      if(ok){mdRemember(o,r);openActor({id:r.id,n:r.name||o.n,p:r.profile_path||'',m});return}
     }
-    if(alt&&altN>=3){openActor({id:alt.id,n:alt.name||o.n,p:alt.profile_path||'',m:crew?'crew':'act'});return}
-    if(!o.pid&&cands[0]){const r=cands[0];openActor({id:r.id,n:r.name||o.n,p:r.profile_path||'',m:crew?'crew':'act'});return}
+    /* controllo incrociato: titoli in comune tra la filmografia MyDramaList e quella dei candidati TMDB */
+    if(o.pid){
+      try{
+        const ac=new AbortController(),tt=setTimeout(()=>ac.abort(),9000);
+        const d=await mdJson('/v2/people/'+o.pid,ac.signal);clearTimeout(tt);
+        const pool=cands.length?cands:jr.slice().sort((a,b)=>(b.popularity||0)-(a.popularity||0)).slice(0,3);
+        const r=await mdCross(d&&d.works,pool,cands.length===1&&mdNorm(cands[0].name)===mdNorm(o.n));
+        if(r){mdRemember(o,r);openActor({id:r.id,n:r.name||o.n,p:r.profile_path||'',m});return}
+      }catch(e){}
+    }
+    if(alt&&altN>=3){mdRemember(o,alt);openActor({id:alt.id,n:alt.name||o.n,p:alt.profile_path||'',m});return}
+    if(!o.pid&&cands[0]){const r=cands[0];openActor({id:r.id,n:r.name||o.n,p:r.profile_path||'',m});return}
   }catch(e){}
   if(o.pid)openMdPerson(o);
 }
@@ -3068,19 +3110,12 @@ let mdp=jget('mdp',{});
 async function mdTmdbPerson(o){
   const c=mdp[o.pid];if(c)return c;
   let jr=[];
-  try{
-    const qs=[...new Set([o.n,o.nn,o.n.replace(/ae/gi,'e'),o.n.replace(/eo/gi,'u').replace(/yeo/gi,'yo')].filter(Boolean))];
-    const seen=new Set();
-    for(const q of qs){
-      const jj=await tmdb('/search/person',{query:q,language:'en-US'});
-      (jj.results||[]).forEach(x=>{if(!seen.has(x.id)){seen.add(x.id);jr.push(x)}});
-      if(jr.some(x=>mdSame(x.name,o.n)))break;
-    }
-  }catch(e){return null}
+  try{jr=await mdSearchPerson(o.n,o.nn)}catch(e){return null}
   if(!jr.length)return null;
   const byName=jr.filter(x=>mdSame(x.name,o.n)).sort((a,b)=>(b.popularity||0)-(a.popularity||0));
   let r=null;
   if(byName.length===1)r=byName[0];
+  else if(o.works&&(r=await mdCross(o.works,(byName.length?byName:jr.slice().sort((a,b)=>(b.popularity||0)-(a.popularity||0))).slice(0,5),false))){}
   else{
     const cand=(byName.length?byName:jr.sort((a,b)=>(b.popularity||0)-(a.popularity||0))).slice(0,5);
     const v=await dlg({msg:t('ar_who'),choices:cand.map(x=>x.name+((x.known_for||[]).length?' · '+x.known_for.slice(0,2).map(k=>k.title||k.name).filter(Boolean).join(', '):'')),sel:-1});
@@ -3118,12 +3153,15 @@ async function openMdPerson(o){
     ab.onclick=async ev=>{
       ev.stopPropagation();
       ab.disabled=true;
-      const a=await mdTmdbPerson({pid:o.pid,n:d.name||o.n,nn:o.n});
+      const a=await mdTmdbPerson({pid:o.pid,n:d.name||o.n,nn:o.n,works:d.works});
       ab.disabled=false;
       if(!a){toast(t('ar_nf'));return}
       ab.dataset.aid=a.id;archTap(a,ab);
     };
-    nr.appendChild(ab)}
+    nr.appendChild(ab);
+    const tb=document.createElement('button');tb.textContent='TMDB';tb.style.cssText='border:1px solid var(--line,#444);background:transparent;color:inherit;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700';
+    tb.onclick=async ev=>{ev.stopPropagation();tb.disabled=true;const a=await mdTmdbPerson({pid:o.pid,n:d.name||o.n,nn:o.n,works:d.works});tb.disabled=false;if(!a){toast(t('ar_nf'));return}openActor({id:a.id,n:a.n,p:a.p||'',m:'act'})};
+    nr.appendChild(tb)}
   w.appendChild(nr);
   const ln=(l,v)=>{if(!v)return;const m=document.createElement('small');m.textContent=l+': '+v;w.appendChild(m)};
   ln(t('p_born'),pi.born);ln(t('p_age'),pi.age);ln(t('mdl_nat'),pi.nationality);ln(t('mdl_aka'),[].concat(pi.native_name||[],pi.also_known_as||[]).filter(Boolean).join(', '));
